@@ -1,59 +1,61 @@
-# Security Policy — Безопасность
+# Security Policy
 
-## Модель безопасности приложения
+Русский: [SECURITY.ru.md](SECURITY.ru.md)
 
-**Умный Холодильник & Шеф-Планер** — приложение без серверной части,
-без аутентификации и без аналитики:
+## App security model
 
-- Все данные (продукты, профиль питания) хранятся только в локальной базе
-  SQLite в приватной папке приложения на устройстве.
-- Резервные копии Google отключены (`android:allowBackup="false"`):
-  данные не покидают устройство, включая облачные бэкапы и перенос.
-- Сетевые запросы — только необязательные автопоиски, все выполняются
-  прямо с устройства без серверов-посредников: (1) открытый API Open
-  Food Facts — поиск по штрих-коду (передаётся только код продукта);
-  (2) источник цены, выбранный в настройках: каталог Пятёрочки (поиск
-  по названию; передаётся текст запроса и анонимный идентификатор
-  устройства, генерируемый приложением), Kroger Public API (запросы
-  с личными ключами самого пользователя, client_id/secret хранятся
-  только на устройстве), Open Prices (по штрихкоду, без ключей),
-  каталог Mercadona (Испания; кэш собирается на устройстве и хранится
-  локально в SharedPreferences), поиск Aldi Süd (Германия; передаётся
-  текст запроса) или Wegmans API (США; запросы с личным subscription-
-  key пользователя, хранится только на устройстве).
-  Никаких других запросов нет; найденное кэшируется локально.
-- API-ключей в репозитории и в приложении нет и не будет: планировщик
-  меню работает локально; ключи Kroger и Wegmans — только собственные
-  ключи пользователя, вводимые им в настройках и хранимые локально.
-- Секреты CI — только в GitHub Secrets репозитория, в git не попадают.
-- Статический анализ безопасности: GitHub CodeQL (code scanning) проверяет
-  собственные воркфлоу Actions на скрипт-инъекции и опасные триггеры
-  (`.github/workflows/codeql.yaml`, еженедельно). Dart-код CodeQL не
-  поддерживает — он статически проверяется `flutter analyze --fatal-infos`
-  в CI; SQL-запросы DAO — только через параметризованные `whereArgs`.
+**Smart Fridge & Chef Planner** — an app with no backend, no
+authentication, and no analytics:
 
-## Что считается уязвимостью
+- All data (products, nutrition profile) is stored only in the local SQLite
+  database in the app's private folder on the device.
+- Google backups are disabled (`android:allowBackup="false"`):
+  data never leaves the device, including cloud backups and transfer.
+- Network requests are only optional automatic lookups, all made straight
+  from the device with no intermediary servers: (1) the open Open
+  Food Facts API — barcode lookup (only the product code is sent);
+  (2) the price source selected in Settings: the Pyaterochka catalog (search
+  by name; the query text and an app-generated anonymous device identifier
+  are sent), Kroger Public API (requests with the user's own personal keys,
+  client_id/secret stored only on the device), Open Prices (by barcode,
+  no keys), the Mercadona catalog (Spain; the cache is built on the device
+  and stored locally in SharedPreferences), Aldi Süd search (Germany; the
+  query text is sent), or the Wegmans API (US; requests with the user's
+  personal subscription key, stored only on the device).
+  No other requests exist; results are cached locally.
+- There are and will be no API keys in the repository or in the app: the menu
+  planner runs locally; Kroger and Wegmans keys are only the user's own keys,
+  entered by them in Settings and stored locally.
+- CI secrets live only in the repository's GitHub Secrets and never reach git.
+- Static security analysis: GitHub CodeQL (code scanning) checks the project's
+  own Actions workflows for script injection and dangerous triggers
+  (`.github/workflows/codeql.yaml`, weekly). CodeQL does not support Dart —
+  it is statically checked by `flutter analyze --fatal-infos` in CI; DAO SQL
+  queries go only through parameterized `whereArgs`.
 
-- Потеря или утечка пользовательских данных за пределы устройства.
-- Инъекция в SQL-запросы DAO (все запросы — только через параметризованные
-  `whereArgs`, сырая интерполяция строк в SQL запрещена).
-- Некорректная обработка внешних данных (штрих-код, ответ Open Food Facts,
-  ответ источника цен — Пятёрочка/Kroger/Open Prices/Mercadona/Aldi
-  Süd/Wegmans, OCR-текст чека)
-  с исполнением или искажением данных.
-- Обход запрета сети: любые запросы, не согласованные в README.
+## What counts as a vulnerability
 
-## Как сообщить
+- Loss or leakage of user data beyond the device.
+- SQL injection into DAO queries (all queries go only through parameterized
+  `whereArgs`; raw string interpolation in SQL is forbidden).
+- Incorrect handling of external data (barcode, the Open Food Facts response,
+  the price source response — Pyaterochka/Kroger/Open Prices/Mercadona/Aldi
+  Süd/Wegmans, receipt OCR text) leading to code execution or data
+  corruption.
+- Bypassing the network restriction: any requests not sanctioned in the
+  README.
 
-- Откройте **Security Advisory** через вкладку «Security» репозитория —
-  приватный канал, без публичного раскрытия деталей.
-- Либо заведите issue без чувствительных деталей и уточните в Advisory.
+## How to report
 
-Ответ — в течение 7 дней. Исправления выходят отдельным релизом
-с записью в CHANGELOG.md; кредиты исследователю — по желанию автора отчёта.
+- Open a **Security Advisory** via the repository's "Security" tab —
+  a private channel, with no public disclosure of details.
+- Or file an issue without sensitive details and follow up in the Advisory.
 
-## Поддерживаемые версии
+Response within 7 days. Fixes ship as a separate release with a
+CHANGELOG.md entry; researcher credit is at the report author's discretion.
 
-| Версия | Поддержка |
+## Supported versions
+
+| Version | Support |
 | --- | --- |
-| 0.6.x | активная разработка; поддерживается только последняя минорная ветка (актуальный релиз — см. CHANGELOG.md/README) |
+| 0.6.x | active development; only the latest minor branch is supported (current release — see CHANGELOG.md/README) |

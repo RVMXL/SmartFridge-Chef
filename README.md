@@ -1,247 +1,260 @@
 # Smart Fridge & Chef Planner
 
-**Умный Холодильник & Шеф-Планер** — Flutter-приложение, которое решает две
-боли сразу: трекинг сроков годности продуктов (сканирование штрих-кодов и
-чеков + пуш за 1–2 дня до конца срока) и автоматическую генерацию
-персонального меню на неделю из того, что уже лежит в холодильнике, с учётом
-калоража, БЖУ, аллергий и диет. Меню и все данные —
-целиком на устройстве. Android · offline-first · без аналитики,
-серверов и аккаунтов.
+[Русский](README.ru.md) | English
 
-## Как это работает
+**Smart Fridge & Chef Planner** — a Flutter app that solves two pain points at
+once: food expiry tracking (barcode and receipt scanning + a push notification
+1–2 days before the expiry date) and automatic generation of a personal weekly
+menu from what is already in the fridge, taking calories, macros
+(protein/fat/carbs), allergies, and diets into account. The menu and all data
+stay entirely on the device. Android · offline-first · no analytics,
+servers, or accounts.
 
-| Этап | Что происходит |
+## How it works
+
+| Stage | What happens |
 | --- | --- |
-| Онбординг профиля (один раз) | Суточный калораж и БЖУ → аллергии → диета — можно несколько сразу (веган, пост, вегетарианское, низкоуглеводное, религиозные: халяль, кошер, без говядины/индуизм — ограничения объединяются) → число приёмов пищи в день → напоминания. «Пропустить» сохраняет разумные дефолты |
-| Учёт продуктов | Три пути: скан штрих-кода камерой (ML Kit, на устройстве), фото чека (OCR на устройстве — русский и латиница; названия можно поправить перед добавлением) или быстрый ручной ввод с типовым сроком хранения по категории. Новый код автоматически ищется в открытой базе Open Food Facts: название и категория подставляются сами (категория задаёт типовой срок); повторная покупка по тому же коду — «+1 шт» к количеству. QR-обмен: перед показом кода выбираете состав — все несъеденные, только скоропортящиеся (≤3 дней) или отмеченные вручную; один QR если данные влезают, серия — только если продуктов много; без сервера, аккаунтов и интернета (формат страниц Amnezia, до ~3000 продуктов) |
-| Напоминания | Локальные пуш-уведомления за 2 и/или 1 день до конца срока в выбранный час (работают офлайн, восстанавливаются после перезагрузки, мгновенно отменяются при съедении/удалении продукта) |
-| Суперпланер (кнопка раз в неделю) | Сначала съесть то, что портится → сверка с калоражем/БЖУ/аллергиями/диетами → разнообразие недели. Учитываются ГРАММЫ: ингредиент закрыт, только если продукта хватает по массе. На выходе: меню на 7 дней по приёмам пищи, пошаговые рецепты, суммы БЖУ по дням, список недостающих ингредиентов с оценкой «докупить ≈N г», карточка «почему некоторые рецепты не в меню». Кнопка «Приготовил» списывает использованные продукты из холодильника — скоропортящееся первым, с подтверждением и правкой штук; обнулившиеся уходят в «съедено» |
-| Покупки | Недостающие ингредиенты плана собираются в чек-лист с чекбоксами; купленное убирается одной кнопкой |
+| Profile onboarding (once) | Daily calorie target and macros → allergies → diet — several at once is fine (vegan, fasting, vegetarian, low-carb, religious: halal, kosher, no beef/Hindu — restrictions are combined) → number of meals per day → reminders. "Skip" saves sensible defaults |
+| Food tracking | Three ways: barcode scanning with the camera (ML Kit, on-device), a receipt photo (on-device OCR — Cyrillic and Latin; names can be edited before adding), or quick manual entry with a typical shelf life per category. A new code is automatically looked up in the open Open Food Facts database: name and category are filled in for you (the category sets the typical shelf life); buying the same code again adds "+1 item" to the quantity. QR sharing: before showing the code you choose what goes in — all uneaten items, only perishables (≤3 days), or manually selected ones; a single QR if the data fits, a series only if there are many products; no server, accounts, or internet (Amnezia page format, up to ~3000 products) |
+| Reminders | Local push notifications 2 and/or 1 day before the expiry date, at a chosen hour (they work offline, are restored after a reboot, and are instantly cancelled when a product is eaten/deleted) |
+| Super Planner (a once-a-week button) | Eat what is spoiling first → cross-check against calories/macros/allergies/diets → week variety. GRAMS are accounted for: an ingredient counts as covered only if there is enough of the product by weight. Output: a 7-day menu broken down by meals, step-by-step recipes, per-day macro totals, a list of missing ingredients with a "buy ≈N g more" estimate, and a "why some recipes are not in the menu" card. The "Cooked" button deducts the used products from the fridge — perishables first, with a confirmation and quantity editing; items that hit zero go to "eaten" |
+| Shopping | Missing plan ingredients are collected into a checklist with checkboxes; bought items are removed with one button |
 
-## Стадии разработки (поэтапная выдача по ТЗ)
+## Development stages (staged delivery per the spec)
 
-| Шаг | Что входит | Статус |
+| Step | What's included | Status |
 | --- | --- | --- |
-| 1 | Архитектура системы, схема БД v1 (`products`, `user_profile`), модели, DAO, логика свежести, оболочка приложения, тесты | ✅ готов (v0.1.0) |
-| 2 | AI-слой: встроенная база 541 рецепта (RU+EN), офлайн-планировщик RuleBasedPlanner (скоринг: аллергии/диета/сроки/калораж/разнообразие), IngredientMatcher, схема БД v2 + миграция, сохранение планов и список покупок, каркас локальной Gemma | ✅ готов (v0.2.0) |
-| 3 | Экран «Мой холодильник» с цветовой индикацией и CRUD, сканер штрих-кодов (ML Kit), OCR чеков с подтверждением позиций, экран «Мое меню» и покупки, онбординг профиля, локальные пуши за 1–2 дня, настройки напоминаний | ✅ готов (v0.3.0) |
-| 3.1 | Автопоиск по штрих-коду: название и категория из открытой базы Open Food Facts + локальный кэш (схема БД v3) — офлайн повторные сканы работают | ✅ готов (v0.4.0) |
-| 3.2 | Полировка после Шага 3: учёт граммов в планере, QR-обмен холодильником (без сервера, формат страниц Amnezia), списание «Приготовил» со схемой продуктов, аллергены «большая 14» ЕС и нелюбимые продукты, религиозные диеты, стабильная подпись APK | ✅ готов (v0.4.1–v0.5.4) |
-| 3.3 | Цены Пятёрочки (эксперимент, вкл. в настройках): автоподстановка цены по названию при добавлении продукта — поиск идёт прямо с устройства (5d.5ka.ru), показывается совпавший товар; при VPN/блокировке или без сети цена просто не подставляется | ✅ готов (v0.5.5) |
-| 3.4 | Источники цен по странам: Пятёрочка (Россия) / Kroger (США — официальный Public API, свои ключи пользователя, выбор магазина по ZIP) / Open Prices (весь мир — открытая база цен Open Food Facts по штрихкоду, без ключей); валюта подстановки ₽/$/€ | ✅ готов (v0.5.6) |
-| 3.5 | Расширенный список аллергенов в профиле (14 → 24): мёд, шоколад/какао/кофе, красные и оранжевые плоды, грибы, пряности (чеснок, корица), курица и птица, говядина, свинина, фрукты/крупы/овощи умеренной аллергенности; исключение блюд — по составу рецептов, без перегенерации базы | ✅ готов (v0.5.7) |
-| 3.6 | Источники цен — 6 стран: + Mercadona (Испания — открытый каталог, локальный индекс-кэш, складские цены), Aldi Süd (Германия — публичный поиск api.aldi-sued.de, цены полки), Wegmans (США — официальный API, свой subscription-key пользователя, выбор магазина); общий контракт v0.5.6, честные фолбэки | ✅ готов (v0.5.8) |
-| 3.7 | Лечебные диеты — столы по Певзнеру №1–15: выбор в профиле питания со справочником, жёсткий фильтр меню наравне с аллергиями, запреты по составу рецептов без перегенерации базы, схема БД v7 | ✅ готов (v0.5.9) |
-| 3.8 | Аудит 2026-10-28 (91 находка, волна 1 — 13 P2): CI на push (actionlint), защита базы при откате версии, per-ABI APK, пулы столов 4/12/13/14 и 13 новых безмолочных завтраков (554 рецепта), предупреждения о вырожденных слотах, аллергены ЕС 14/14 (ракообразные и моллюски раздельно, 25 чипов), SQLite вместо prefs для индекса цен, UTC-fallback будильников, переиспользуемый HTTP-клиент, честная маркировка OCR (латиница) | ✅ готов (v0.6.0) |
-| 3.9 | Волна 2 аудита (40 P3): фирменная иконка (adaptive Android + iOS), таймаут обрывает зависшие запросы, ключи Kroger/Wegmans в Keystore/Keychain, ключ Wegmans в заголовке, частичная сборка Mercadona с прогрессом и отменой, валидация QR-приёма, границы слов стоп-слов чека, IndexedStack, валюта в карточке (схема v9), ARB для единиц и ошибок, дисклеймер, флаг неофициальных источников, сброс deviceId, генераторы рецептов в репо, проверка версии в CI | ✅ готов (v0.6.1) |
-| 3.10 | Волна 3 аудита (38 P4) + русский OCR (OCR-1): Tesseract (tessdata_fast rus) как второй движок с автовыбором, валюта/количество/целые цены в парсере чека, детерминированный джиттер планера, живое звено LocalLlmPlanner, границы слов в dislikes, has_fish у ракообразных, гонка открытия БД, created_at профиля, пагинация истории планов, валидация path в URL, Wegmans promo→oldPrice, Aldi тысячи евро, маскировка ключа Wegmans, granted-права пушей, ISO-дата и resync пушей, QR-коллектор против «залипания», пауза автопрокрутки QR, TalkBack-действия, счётчик тестов в CI, UA/gradle/SECURITY/NOTICE актуализированы | ✅ готов (v0.6.2) |
-| 3.11 | Экспорт/импорт данных (Настройки → «Данные»): резервная копия одним JSON-файлом — продукты, профиль, планы с покупками, кэш штрих-кодов, не-секретные настройки; системный шаринг на экспорте, пикер на импорте, валидация до стирания, replace-all одной транзакцией с сохранением id; секреты Kroger/Wegmans в копию не попадают | ✅ готов (v0.6.3) |
-| 3.12 | Техника на кухне (онбординг + профиль): выбор духовки/блендера/тостера; требования выводятся из шагов рецептов на runtime; без техники блюдо предлагается с пометкой замены (духовка → плита, блендер → толкушка, тостер → сухая сковорода), большие духовочные блюда (4+ порций) исключаются жёстко; миграция БД v10 (`user_profile.equipment`), бэкап formatVersion 2 | ✅ готов (v0.6.4) |
-| 3.13 | Доступ к технике из настроек (репорт «нет вкладки»): отдельная плитка «Техника на кухне» в разделе «Профиль питания» со сводкой текущего списка и компактный экран редактирования (те же чипы v0.6.4, сохраняется только `equipment`); хотфикс VER-1 — kAppVersion догнала pubspec | ✅ готов (v0.6.6) |
-| 3.14 | Гриль и пароварка в технике (5 чипов) + разбор «всё ли заменяемо кастрюлей со сковородой»: гриль → сковорода, пароварка → кастрюля с крышкой (только пометка, не исключают); нерезервируемых рецептов в базе ровно два (печенье, шарлотка — уже отсекаются порогом 4+ порций); миграция списка техники v1→v2 (старые профили получают гриль/пароварку, новые пишут `{"v":2,"owned":[…]}` — снятые галочки переживают перезапуск) | ✅ готов (v0.6.7) |
+| 1 | System architecture, DB schema v1 (`products`, `user_profile`), models, DAOs, freshness logic, app shell, tests | ✅ done (v0.1.0) |
+| 2 | AI layer: a built-in database of 541 recipes (RU+EN), the offline RuleBasedPlanner (scoring: allergies/diet/expiry/calories/variety), IngredientMatcher, DB schema v2 + migration, saving plans and the shopping list, the local Gemma scaffold | ✅ done (v0.2.0) |
+| 3 | The "My fridge" screen with color indication and CRUD, the barcode scanner (ML Kit), receipt OCR with item confirmation, the "My menu" screen and shopping, profile onboarding, local pushes 1–2 days ahead, reminder settings | ✅ done (v0.3.0) |
+| 3.1 | Automatic barcode lookup: name and category from the open Open Food Facts database + a local cache (DB schema v3) — repeated scans work offline | ✅ done (v0.4.0) |
+| 3.2 | Polish after Step 3: grams in the planner, QR sharing of the fridge (no server, Amnezia page format), the "Cooked" deduction with a product breakdown, EU "big 14" allergens and disliked products, religious diets, stable APK signing | ✅ done (v0.4.1–v0.5.4) |
+| 3.3 | Pyaterochka prices (experimental, enabled in Settings): the price is filled in automatically by name when adding a product — the search runs straight from the device (5d.5ka.ru), the matched item is shown; under VPN/blocking or without network the price is simply not filled in | ✅ done (v0.5.5) |
+| 3.4 | Price sources by country: Pyaterochka (Russia) / Kroger (US — official Public API, the user's own keys, store selection by ZIP) / Open Prices (worldwide — the open Open Food Facts price database, by barcode, no keys); fill-in currency ₽/$/€ | ✅ done (v0.5.6) |
+| 3.5 | Extended allergen list in the profile (14 → 24): honey, chocolate/cocoa/coffee, red and orange produce, mushrooms, spices (garlic, cinnamon), chicken and poultry, beef, pork, moderately allergenic fruits/cereals/vegetables; dish exclusion is based on recipe ingredients, without regenerating the database | ✅ done (v0.5.7) |
+| 3.6 | Price sources — 6 countries: + Mercadona (Spain — open catalog, local index cache, warehouse prices), Aldi Süd (Germany — public search at api.aldi-sued.de, shelf prices), Wegmans (US — official API, the user's own subscription key, store selection); the shared v0.5.6 contract, honest fallbacks | ✅ done (v0.5.8) |
+| 3.7 | Therapeutic diets — Pevzner therapeutic diet tables #1–15: selection in the nutrition profile with a reference guide, a strict menu filter on par with allergies, bans based on recipe ingredients without regenerating the database, DB schema v7 | ✅ done (v0.5.9) |
+| 3.8 | Audit 2026-10-28 (91 findings, wave 1 — 13 P2): CI on push (actionlint), database protection on version rollback, per-ABI APKs, pools for tables 4/12/13/14 and 13 new dairy-free breakfasts (554 recipes), warnings about degenerate slots, EU allergens 14/14 (crustaceans and mollusks separate, 25 chips), SQLite instead of prefs for the price index, a UTC fallback for alarms, a reusable HTTP client, honest OCR labeling (Latin script) | ✅ done (v0.6.0) |
+| 3.9 | Audit wave 2 (40 P3): a branded icon (adaptive Android + iOS), a timeout cuts off hung requests, Kroger/Wegmans keys in Keystore/Keychain, the Wegmans key in the header, a partial Mercadona build with progress and cancel, QR acceptance validation, word boundaries for receipt stop-words, IndexedStack, currency in the card (schema v9), ARB for units and errors, a disclaimer, an unofficial-sources flag, a deviceId reset, recipe generators in the repo, a version check in CI | ✅ done (v0.6.1) |
+| 3.10 | Audit wave 3 (38 P4) + Russian OCR (OCR-1): Tesseract (tessdata_fast rus) as a second engine with automatic selection, currency/quantity/whole-number prices in the receipt parser, deterministic planner jitter, a live LocalLlmPlanner link, word boundaries in dislikes, has_fish for crustaceans, the DB open race, the profile created_at, plan history pagination, URL path validation, Wegmans promo→oldPrice, Aldi thousands of euros, Wegmans key masking, granted push permissions, an ISO date and push resync, a QR collector against "sticking", a QR autoscroll pause, TalkBack actions, a test counter in CI, UA/gradle/SECURITY/NOTICE updated | ✅ done (v0.6.2) |
+| 3.11 | Data export/import (Settings → "Data"): a backup as a single JSON file — products, profile, plans with shopping lists, the barcode cache, non-secret settings; system sharing on export, a picker on import, validation before wiping, replace-all in a single transaction preserving ids; Kroger/Wegmans secrets do not get into the copy | ✅ done (v0.6.3) |
+| 3.12 | Kitchen appliances (onboarding + profile): oven/blender/toaster selection; requirements are derived from recipe steps at runtime; without the appliance a dish is offered with a replacement note (oven → stovetop, blender → masher, toaster → dry pan), large oven dishes (4+ servings) are hard-excluded; DB migration v10 (`user_profile.equipment`), backup formatVersion 2 | ✅ done (v0.6.4) |
+| 3.13 | Appliance access from Settings (a "no tab" report): a separate "Kitchen appliances" tile in the "Nutrition profile" section with a summary of the current list, plus a compact editing screen (the same chips as v0.6.4, only `equipment` is saved); hotfix VER-1 — kAppVersion caught up with pubspec | ✅ done (v0.6.6) |
+| 3.14 | Grill and steamer in appliances (5 chips) + an analysis of "is everything replaceable with a pot or pan": grill → pan, steamer → pot with a lid (a note only, they do not exclude); exactly two non-reservable recipes in the database (cookies, charlotte — already cut off by the 4+ servings threshold); appliance list migration v1→v2 (old profiles get grill/steamer, new ones write `{"v":2,"owned":[…]}` — unticked boxes survive a restart) | ✅ done (v0.6.7) |
 
-## Ключевые возможности
+## Key features
 
-* **Offline-first и приватность** — база SQLite, сканер, OCR и генерация
-  меню целиком на устройстве; без аналитики, аккаунтов и серверов;
-  облачные резервные копии Google отключены (`allowBackup=false`),
-  перенос на новое устройство — экспорт/импорт резервной копии
-  в Настройках → «Данные» (v0.6.3: один JSON-файл, без облаков).
-  Сетевые запросы — только необязательные автопоиски: штрих-кода
-  в открытой базе Open Food Facts, цены в выбранном магазине
-  (Пятёрочка/Kroger/Open Prices/Mercadona/Aldi Süd/Wegmans — эксперимент,
-  выключен по умолчанию;
-  см. «Приватность и разрешения»);
-  найденное кэшируется, без сети всё работает как раньше.
-* **Экран «Мой холодильник»** — карточки с цветной полосой свежести
-  (зелёный / жёлтый ≤ 2 дней / красный) и легендой; поиск и сортировка
-  (по сроку / имени / категории); свайп вправо «съел», влево «выбросить /
-  удалить»; что съесть первым — видно сразу.
-* **Сканер двух типов** — штрих-коды (mobile_scanner + ML Kit: EAN-8/13,
-  UPC, Code 128) и OCR чеков (OCR-1, v0.6.2: на устройстве два движка —
-  Tesseract с русской моделью читает кириллицу, ML Kit latin — латиницу,
-  движок выбирается автоматически по содержимому чека; фото никуда не
-  отправляется); повторная покупка по тому же штрих-коду
-  увеличивает количество «+1 шт»; незнакомый код — автопоиск названия
-  и категории в открытой базе Open Food Facts с офлайн-кэшем
-  (не нашлось — ручной ввод как раньше).
-* **Локальные пуши за 1–2 дня до срока** — настраиваемые дни и время,
-  канал `expiry_warnings`, детерминированные идентификаторы (правка
-  продукта мгновенно перестраивает расписание), восстановление после
-  перезагрузки.
-* **Цены магазинов (эксперимент, v0.5.6–v0.5.8)** — включается в настройках,
-  источник выбирается один: **Пятёрочка** (Россия — SAP-код магазина,
-  поиск по названию прямо с устройства), **Kroger** (США — официальный
-  Public API, бесплатные ключи самого пользователя, ZIP → выбор
-  магазина), **Open Prices** (весь мир — открытая база цен Open
-  Food Facts по отсканированному штрихкоду, без ключей), **Mercadona**
-  (Испания — открытый каталог без ключей; индекс собирается на
-  устройстве и кэшируется, складские цены), **Aldi Süd** (Германия —
-  публичный поиск по всему ассортименту, цены полки, без ключей)
-  или **Wegmans** (США — официальный API, бесплатный subscription-key
-  пользователя, выбор магазина из ~110). Цена
-  подставляется при добавлении продукта (видно, какой товар совпал)
-  и видна в карточке холодильника; символ валюты следует источнику
-  (₽/$/€…). Ввести вручную можно всегда. Неудача (VPN/блокировка/
-  нет сети/не настроено) — цена просто не подставится.
-* **Лечебные столы по Певзнеру (v0.5.9)** — в профиле питания можно
-  отметить назначенные врачом столы №1–15 («№5 · Печень, жёлчный»,
-  «№9 · Диабет»…): планер исключит блюда с запрещёнными продуктами так
-  же жёстко, как при аллергии, а в справочнике на экране видно, что
-  означает каждый стол и что он исключает. Запреты работают по составу
-  рецептов (без перегенерации базы), ограничения нескольких столов
-  комбинируются. Диету назначает врач — приложение лишь помогает её
-  соблюдать.
-* **Локальный AI без ключей** — «Суперпланер» работает через детерминированный
-  офлайн-движок на встроенной базе 554 рецепта: сначала блюда с продуктами,
-  у которых истекает срок, затем сверка с калоражем и БЖУ, без повторов
-  блюд и гарниров; каркас локальной модели Gemma (MediaPipe) и платформенного
-  AI (AICore / Apple Intelligence) сохранён в архитектуре провайдеров.
-  Аллергии и диеты фильтрует слой валидации, а не модель — «отравить»
-  меню некорректным ответом LLM нельзя.
-* **Список покупок и предупреждения** — недостающие ингредиенты плана
-  собираются в чек-лист с чекбоксами; срочные продукты, не вошедшие в
-  меню, выводятся в предупреждениях.
-* **RU + EN** — весь интерфейс на двух языках, выбор «системный / русский /
-  english»; светлая, тёмная и системная темы Material 3.
+* **Offline-first and privacy** — the SQLite database, scanner, OCR, and menu
+  generation run entirely on the device; no analytics, accounts, or servers;
+  Google cloud backups are disabled (`allowBackup=false`), moving to a new
+  device is done via backup export/import in Settings → "Data" (v0.6.3: a
+  single JSON file, no clouds). Network requests are only optional automatic
+  lookups: barcodes in the open Open Food Facts database and prices in the
+  selected store (Pyaterochka/Kroger/Open Prices/Mercadona/Aldi Süd/Wegmans —
+  experimental, off by default; see "Privacy and permissions");
+  results are cached, and without network everything works as before.
+* **"My fridge" screen** — cards with a colored freshness bar
+  (green / yellow ≤ 2 days / red) and a legend; search and sorting
+  (by expiry / name / category); swipe right for "ate", left for
+  "discard / delete"; what to eat first is visible at a glance.
+* **Two scanner types** — barcodes (mobile_scanner + ML Kit: EAN-8/13,
+  UPC, Code 128) and receipt OCR (OCR-1, v0.6.2: two on-device engines —
+  Tesseract with a Russian model reads Cyrillic, ML Kit latin reads Latin
+  script, the engine is picked automatically from the receipt contents;
+  the photo is not sent anywhere); buying the same barcode again
+  bumps the quantity by "+1 item"; an unknown code triggers an automatic
+  name and category lookup in the open Open Food Facts database with an
+  offline cache (nothing found — manual entry as before).
+* **Local pushes 1–2 days before expiry** — configurable days and time,
+  the `expiry_warnings` channel, deterministic identifiers (editing a
+  product instantly rebuilds the schedule), restoration after a reboot.
+* **Store prices (experimental, v0.5.6–v0.5.8)** — enabled in Settings,
+  one source is selected: **Pyaterochka** (Russia — store SAP code, name
+  search straight from the device), **Kroger** (US — official
+  Public API, the user's own free keys, ZIP → store
+  selection), **Open Prices** (worldwide — the open Open Food
+  Facts price database by scanned barcode, no keys), **Mercadona**
+  (Spain — open catalog without keys; the index is built on
+  the device and cached, warehouse prices), **Aldi Süd** (Germany —
+  public search across the whole assortment, shelf prices, no keys),
+  or **Wegmans** (US — official API, the user's free subscription key,
+  store selection from ~110). The price is filled in when adding a product
+  (the matched item is shown) and is visible on the fridge card; the
+  currency symbol follows the source (₽/$/€…). Manual entry is always
+  possible. On failure (VPN/blocking/no network/not configured) the price
+  is simply not filled in.
+* **Pevzner therapeutic diet tables (v0.5.9)** — in the nutrition profile
+  you can mark doctor-prescribed tables #1–15 ("#5 · Liver, gallbladder",
+  "#9 · Diabetes"…): the planner excludes dishes with forbidden products
+  just as strictly as for allergies, and the on-screen reference shows
+  what each table means and what it excludes. Bans work on recipe
+  ingredients (no database regeneration), restrictions of several tables
+  are combined. The diet is prescribed by a doctor — the app only helps
+  you stick to it.
+* **Local AI without keys** — the "Super Planner" runs on a deterministic
+  offline engine over the built-in database of 554 recipes: first dishes
+  with products whose expiry is approaching, then a cross-check against
+  calories and macros, with no repeated dishes or sides; the local Gemma
+  model scaffold (MediaPipe) and platform AI (AICore / Apple Intelligence)
+  are preserved in the provider architecture. Allergies and diets are
+  filtered by the validation layer, not by the model — the menu cannot
+  be "poisoned" by an incorrect LLM response.
+* **Shopping list and warnings** — missing plan ingredients are collected
+  into a checklist with checkboxes; urgent products that did not make it
+  into the menu are shown in the warnings.
+* **RU + EN** — the whole interface in two languages, with a
+  "system / русский / english" choice; light, dark, and system
+  Material 3 themes.
 
-## Структура репозитория
+## Repository structure
 
-| Путь | Назначение |
+| Path | Purpose |
 | --- | --- |
-| `lib/core/` | Константы (пороги свежести, дни пушей) и логика свежести |
-| `lib/data/models/` | Модели: Product, UserProfile, Recipe, GeneratedPlan + словари категорий/диет/аллергенов |
-| `lib/data/` | Открытие БД, схема v6 и политика миграций; DAO продуктов, профиля, планов и кэша штрих-кодов |
-| `lib/ai/` | Планировщик меню: RuleBasedPlanner, IngredientMatcher, RecipeRepository, каркас LocalLlmPlanner |
-| `lib/notifications/` | Локальные пуши: чистая логика напоминаний, контракт планировщика + реализация, синхронизация desired ↔ pending |
-| `lib/scan/` | Парсер чеков для OCR (эвристики строк, цены, количества, дубликаты); автопоиски: barcode_lookup (Open Food Facts) и pyaterochka_lookup (цены, эксперимент) |
-| `lib/state/` | SettingsController (тема/язык/напоминания), ProductController, ProfileController, PlanController |
-| `lib/ui/` | Экраны: холодильник, сканер, чек, меню, покупки, настройки, профиль, онбординг |
-| `assets/data/recipes.json` | Встроенная база рецептов (554 блюда, RU+EN, КБЖУ и аллергены) |
-| `lib/l10n/` | ARB-источники RU/EN + сгенерированные локализации |
-| `docs/ARCHITECTURE.md` | Архитектура системы и дизайн AI-слоя и слоя уведомлений |
-| `docs/DATABASE.md` | Схема БД v9: таблицы, индексы, даты, миграции |
-| `test/` | 512 тестов: данные (вкл. резервное копирование), планировщик, напоминания, парсер чеков, OCR-движки, автопоиски, контроллеры (реальная SQLite через sqflite_common_ffi). TEST-3, v0.6.2: фактическое число публикует CI — артефакт `test_count` |
-| `.github/workflows/ci.yml` | CI: analyze --fatal-infos + test --coverage; счётчик тестов — артефакт `test_count` (TEST-3) |
-| `.github/workflows/release.yml` | Релиз по тегу `v*`: analyze + тесты → три per-ABI APK `SmartFridge-<версия>-<архитектура>.apk` → GitHub Release |
-| `.github/workflows/codeql.yaml` | CodeQL (code scanning): security-анализ воркфлоу Actions, еженедельно + на пуш; Dart не поддерживается CodeQL и проверяется `flutter analyze` в CI |
-| `.github/social_preview.png` | Social preview репозитория |
+| `lib/core/` | Constants (freshness thresholds, push days) and freshness logic |
+| `lib/data/models/` | Models: Product, UserProfile, Recipe, GeneratedPlan + category/diet/allergen dictionaries |
+| `lib/data/` | DB opening, schema v6 and the migration policy; DAOs for products, the profile, plans, and the barcode cache |
+| `lib/ai/` | Menu planner: RuleBasedPlanner, IngredientMatcher, RecipeRepository, the LocalLlmPlanner scaffold |
+| `lib/notifications/` | Local pushes: pure reminder logic, a scheduler contract + implementation, desired ↔ pending synchronization |
+| `lib/scan/` | Receipt parser for OCR (line heuristics, prices, quantities, duplicates); automatic lookups: barcode_lookup (Open Food Facts) and pyaterochka_lookup (prices, experimental) |
+| `lib/state/` | SettingsController (theme/language/reminders), ProductController, ProfileController, PlanController |
+| `lib/ui/` | Screens: fridge, scanner, receipt, menu, shopping, settings, profile, onboarding |
+| `assets/data/recipes.json` | Built-in recipe database (554 dishes, RU+EN, calories, macros (protein/fat/carbs), and allergens) |
+| `lib/l10n/` | ARB sources RU/EN + generated localizations |
+| `docs/ARCHITECTURE.md` | System architecture and the design of the AI and notification layers |
+| `docs/DATABASE.md` | DB schema v9: tables, indexes, dates, migrations |
+| `docs/` | Per-version release notes: `RELEASE-<version>.md` (EN, release body) + `RELEASE-<version>.ru.md` (RU) |
+| `test/` | 512 tests: data (incl. backup), planner, reminders, receipt parser, OCR engines, automatic lookups, controllers (real SQLite via sqflite_common_ffi). TEST-3, v0.6.2: the actual count is published by CI — the `test_count` artifact |
+| `.github/workflows/ci.yml` | CI: analyze --fatal-infos + test --coverage; the test counter — the `test_count` artifact (TEST-3) |
+| `.github/workflows/release.yml` | Release by `v*` tag: analyze + tests → three per-ABI APKs `SmartFridge-<version>-<architecture>.apk` → GitHub Release |
+| `.github/workflows/codeql.yaml` | CodeQL (code scanning): security analysis of the Actions workflows, weekly + on push; Dart is not supported by CodeQL and is checked by `flutter analyze` in CI |
+| `.github/social_preview.png` | Repository social preview |
 
-## Сборка из исходников
+## Building from source
 
-Требуется [Flutter](https://docs.flutter.dev/get-started/install) stable.
+Requires [Flutter](https://docs.flutter.dev/get-started/install) stable.
 
 ```bash
-# 1. Клонировать
+# 1. Clone
 git clone https://github.com/RVMXL/SmartFridge-Chef.git
 cd SmartFridge-Chef
 
-# 2. Зависимости и локализация
+# 2. Dependencies and localization
 flutter pub get
 flutter gen-l10n
 
-# 3. Запуск на устройстве/эмуляторе
+# 3. Run on a device/emulator
 flutter run
 
-# 4. Юнит-тесты (реальная SQLite, эмулятор не нужен)
+# 4. Unit tests (real SQLite, no emulator needed)
 flutter test
 
-# 5. Анализ
+# 5. Analyze
 flutter analyze --fatal-infos
 ```
 
-Платформы: Android 7.0+ (API 24). Разрешения запрашиваются по мере появления соответствующих
-шагов: `CAMERA` — сканер и фото чеков, `POST_NOTIFICATIONS` — напоминания
-о сроках (Android 13+), точные будильники — с честным фолбэком на
-неточные.
+Platforms: Android 7.0+ (API 24). Permissions are requested as the corresponding
+steps appear: `CAMERA` — the scanner and receipt photos, `POST_NOTIFICATIONS` —
+expiry reminders (Android 13+), exact alarms — with an honest fallback to
+inexact ones.
 
-## Релизы
+## Releases
 
-Новая версия: Сборка и публикация релиза происходят автоматически
-(Actions → Release): analyze и тесты, затем три APK по архитектурам
-в GitHub Release — качайте под своё устройство:
+New version: building and publishing a release happen automatically
+(Actions → Release): analyze and tests, then three APKs by architecture
+into the GitHub Release — download the one for your device:
 
-| Файл | Для чего | Размер |
-|------|----------|--------|
-| `SmartFridge-<версия>-arm64-v8a.apk` | большинство телефонов (2016+) | ~49 МБ (с v0.6.2: +Tesseract OCR) |
-| `SmartFridge-<версия>-armeabi-v7a.apk` | старые устройства | ~39 МБ (с v0.6.2: +Tesseract OCR) |
-| `SmartFridge-<версия>-x86_64.apk` | эмуляторы и ПК | ~52 МБ (с v0.6.2: +Tesseract OCR) |
+| File | Purpose | Size |
+| --- | --- | --- |
+| `SmartFridge-<version>-arm64-v8a.apk` | most phones (2016+) | ~49 MB (since v0.6.2: +Tesseract OCR) |
+| `SmartFridge-<version>-armeabi-v7a.apk` | older devices | ~39 MB (since v0.6.2: +Tesseract OCR) |
+| `SmartFridge-<version>-x86_64.apk` | emulators and PC | ~52 MB (since v0.6.2: +Tesseract OCR) |
 
-С 0.5.10 универсальный APK (~104 МБ, все архитектуры сразу) больше не
-собирается: `--split-per-abi` кладёт в каждый файл только одну архитектуру.
+Since 0.5.10 the universal APK (~104 MB, all architectures at once) is no
+longer built: `--split-per-abi` puts only one architecture into each file.
 
 ```bash
 git tag v0.5.5
 git push origin v0.5.5
 ```
 
-## Приватность и разрешения
+## Privacy and permissions
 
-Приложение не имеет аналитики, рекламы, серверов и аккаунтов: всё хранится
-только в приватной папке приложения; облачные резервные копии Google
-отключены (`allowBackup=false`, данные не покидают устройство — включая
-перенос через Google). Сеть используется только для необязательных
-автопоисков: GET-запрос штрих-кода к открытой базе Open Food Facts,
-цены в выбранном магазине — по названию (Пятёрочка: 5d.5ka.ru прямо
-с устройства; Kroger: api.kroger.com с вашими личными ключами,
-созданными на developer.kroger.com и хранящимися только на устройстве;
-Mercadona: tienda.mercadona.es, каталог кэшируется на устройстве;
-Aldi Süd: api.aldi-sued.de, без ключей)
-или по штрихкоду (Open Prices — открытая база проекта Open Food Facts,
-без ключей) или с личным subscription-key (Wegmans: api.wegmans.io,
-ключ создаётся бесплатно на developer.wegmans.io и хранится только
-на устройстве). Наружу не передаётся ничего кроме текста запроса
-и анонимного идентификатора (Пятёрочка), который генерируется
-приложением и хранится локально; найденное сохраняется в локальную базу,
-без сети или при блокировке цена просто не подставляется. Товар не
-найден или сети нет — форма заполняется вручную, как раньше. Сканер и
-OCR работают локально (ML Kit), фото чека никуда не отправляется.
+The app has no analytics, ads, servers, or accounts: everything is stored
+only in the app's private folder; Google cloud backups are disabled
+(`allowBackup=false`, data never leaves the device — including transfer
+via Google). The network is used only for optional automatic lookups:
+a GET request with the barcode to the open Open Food Facts database,
+prices in the selected store — by name (Pyaterochka: 5d.5ka.ru straight
+from the device; Kroger: api.kroger.com with your personal keys created
+at developer.kroger.com and stored only on the device;
+Mercadona: tienda.mercadona.es, the catalog is cached on the device;
+Aldi Süd: api.aldi-sued.de, no keys), by barcode (Open Prices — the open
+database of the Open Food Facts project, no keys), or with a personal
+subscription key (Wegmans: api.wegmans.io, the key is created for free
+at developer.wegmans.io and stored only on the device). Nothing is sent
+out except the query text and an anonymous identifier (Pyaterochka)
+generated by the app and stored locally; results are saved to the local
+database, and without network or when blocked the price is simply not
+filled in. Product not found or no network — the form is filled in
+manually, as before. The scanner and OCR run locally (ML Kit), the
+receipt photo is not sent anywhere.
 
-| Разрешение | Зачем |
+| Permission | Why |
 | --- | --- |
-| `CAMERA` | Сканер штрих-кодов и фотографирование чеков; распознавание выполняется на устройстве (ML Kit) |
-| `INTERNET` | Необязательные автопоиски: штрих-кода в открытой базе Open Food Facts; цены в выбранном магазине — Пятёрочка (эксперимент, по умолчанию выключен; запрос с устройства, без ключей), Kroger (с личными ключами пользователя) или Open Prices (по штрихкоду, без ключей); результат хранится локально |
-| `POST_NOTIFICATIONS` | Локальные уведомления «срок истекает» за 1–2 дня (Android 13+) |
-| `RECEIVE_BOOT_COMPLETED` | Восстановление расписания напоминаний после перезагрузки |
-| `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` | Точное время напоминаний; при запрете — неточный будильник без потери функции |
+| `CAMERA` | Barcode scanner and receipt photography; recognition runs on the device (ML Kit) |
+| `INTERNET` | Optional automatic lookups: barcode in the open Open Food Facts database; prices in the selected store — Pyaterochka (experimental, off by default; request from the device, no keys), Kroger (with the user's personal keys), or Open Prices (by barcode, no keys); results are stored locally |
+| `POST_NOTIFICATIONS` | Local "expiry approaching" notifications 1–2 days ahead (Android 13+) |
+| `RECEIVE_BOOT_COMPLETED` | Restoring the reminder schedule after a reboot |
+| `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` | Exact reminder times; if denied — an inexact alarm with no loss of function |
 
-> Фото чеков и результаты OCR обрабатываются только в памяти и локальной
-> базе устройства.
+> Receipt photos and OCR results are processed only in the device's memory
+> and local database.
 
-## Права
+## Rights
 
-© 2026 RVMXL. Исходный код публичного репозитория открыт для изучения,
-ознакомления и аудита; права коммерческого использования, распространения
-и создания производных работ вне функциональности GitHub не предоставляются.
-Скачиваемые APK — freeware для личного использования; обновления ставятся
-поверх предыдущих. Форки и пулл-реквесты допустимы условиями GitHub ToS
-(§D.5 — лицензия на использование контента через функциональность сервиса);
-иные способы использования согласуйте с автором.
-LEG-7 (v0.6.2): схема «личный ключ пользователя» для Kroger/Wegmans
-соответствует условиям их developer-программ (ключ создаётся и вводится
-самим пользователем, хранится только на его устройстве).
-LEG-10 (v0.6.2): при коммерциализации названия «Умный Холодильник»
-требуется проверка по реестру товарных знаков (Роспатент) — классы
-МКТУ 9/42 могут быть заняты; для freeware-релиза ограничений нет.
+© 2026 RVMXL. The source code of the public repository is open for study,
+review, and audit; rights for commercial use, distribution, and creation
+of derivative works outside GitHub functionality are not granted.
+The downloadable APKs are freeware for personal use; updates install
+on top of previous versions. Forks and pull requests are permitted by the
+GitHub ToS (§D.5 — license to use content through service functionality);
+any other use — coordinate with the author.
+LEG-7 (v0.6.2): the "user's personal key" scheme for Kroger/Wegmans
+complies with the terms of their developer programs (the key is created
+and entered by the user themselves and stored only on their device).
+LEG-10 (v0.6.2): commercializing the "Smart Fridge" name requires a check
+against the trademark registry (Rospatent) — Nice Classification classes
+9/42 may be taken; for a freeware release there are no restrictions.
 
-Приложение предоставляется «как есть», без каких-либо
-гарантий; автор не несёт ответственности за любой ущерб или проблемы,
-возникшие при использовании приложения.
+The app is provided "as is", with no warranty of any kind; the author is
+not liable for any damage or problems arising from the use of the app.
 
-* Локальная модель Gemma (опционально, каркас подключён в архитектуре
-  провайдеров) используется по условиям Google Gemma Terms of Use; файл
-  модели не распространяется в репозитории.
-* В приложении используются сторонние библиотеки и компоненты (все —
-  стандартные пакеты pub.dev / Flutter SDK): sqflite, provider,
+* The local Gemma model (optional, the scaffold is wired into the provider
+  architecture) is used under the Google Gemma Terms of Use; the model
+  file is not distributed in the repository.
+* The app uses third-party libraries and components (all standard
+  pub.dev / Flutter SDK packages): sqflite, provider,
   shared_preferences, path, http (MIT / BSD-3-Clause), mobile_scanner,
   google_mlkit_text_recognition, image_picker, flutter_local_notifications,
   qr_flutter, flutter_timezone, intl, flutter_localizations (BSD /
-  Apache-2.0, правообладатели — Google LLC, Flutter team, Dart project
-  authors, AlexTekartik, Remi Rousselet, Luke Freeman и др.). Полный
-  список с лицензиями и условиями внешних источников данных — [NOTICE](NOTICE).
-* Данные Open Food Facts — ODbL; цены Пятёрочки получаются напрямую
-  с устройства пользователя (функция опциональна и выключена по
-  умолчанию), приложение не аффилировано с X5 Group; товарные знаки
-  Android, iOS, Google и X5 принадлежат их правообладателям.
+  Apache-2.0, copyright holders — Google LLC, the Flutter team, the Dart
+  project authors, AlexTekartik, Remi Rousselet, Luke Freeman, and others).
+  The full list with licenses and external data source terms —
+  [NOTICE](NOTICE).
+* Open Food Facts data — ODbL; Pyaterochka prices are fetched directly
+  from the user's device (the feature is optional and off by
+  default), the app is not affiliated with X5 Group; the trademarks
+  of Android, iOS, Google, and X5 belong to their owners.
 
-Этот репозиторий — не форк; исходный код написан с нуля по ТЗ проекта.
+This repository is not a fork; the source code was written from scratch
+to the project's spec.
+
+## Support
+
+If the project turned out to be useful, you can support the author:
+
+* **USDT (TRC-20):** `TCq2uVAyJXj8nhA9vZuE1PPMCVq7zVKUo6`
+* **TON / USDT (TON):** `UQCgJWZwDLIZ9DTHslrPIFtrx1grTxR1I9Hm1hlnnlVtkTnG`
+* **Monero (XMR):** `47bFVBzXMreKg4TFyFWrS6DPGG762dDnb23a2brw7pXxAHztfBBh1EKjTbCNDmUe4i6TsiLjBVB46b9NYZhJ4hL8QhP5oRy`
+* **Bitcoin (BTC):** `bc1qax6cc08q5p0l944de4kapnangzw69nuzd9f53e`
+* **Ethereum (ETH):** `0x72f0d50a7b88cc10D48015135215A2b1BD81AD0E`

@@ -1,1315 +1,1357 @@
 # Changelog
 
-Формат — в духе [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/);
-версии — по [SemVer](https://semver.org/lang/ru/). Разработка идёт поэтапно
-по ТЗ: каждый шаг = отдельная версия и отдельная миграция схемы БД.
+[Русский](CHANGELOG.ru.md) | English
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [SemVer](https://semver.org/). Development proceeds in stages
+per the technical specification: each step = a separate version and a separate
+DB schema migration.
 
 ## [0.6.11] — 2026-11-01
 
-Директива владельца: «в картофельном салате не написано что нужно
-отварить картошку. подобные неточности нужно исправить» — аудит шагов
-всей базы и правка через генератор (161 рецепт из 554; состав,
-КБЖУ и флаги не тронуты — калораж планов прежний).
+Owner directive: "the potato salad doesn't say the potatoes need to be boiled.
+inaccuracies like this must be fixed" — an audit of the steps across the whole
+database and a fix via the generator (161 recipes out of 554; composition,
+calories/macros and flags untouched — the plans' calorie totals are unchanged).
 
-### Исправлено: шаги рецептов называют конкретные операции
+### Fixed: recipe steps name specific operations
 
-- салаты (34): вместо «Отварите добавку, если требуется» — prep-шаги
-  по фактическому составу с временем («Картофель отварите… 20–25
-  минут», яйца вкрутую, варка курицы, бобовых, креветок 3–4 минуты);
-  нарезка теперь ПОСЛЕ варки, заправка по составу (майонез у
-  картофельных, сметана у свекольных, масло у остальных), нарезка
-  сыра у добавки cheese;
-- перекусы (14): «Подготовьте ингредиенты» заменён пошагово — тост
-  поджаривается, авокадо мнётся, яйца варятся, хумус взбивается из
-  отварного нута, шоколад топится, сливки взбиваются;
-- супы (17): горох (замачивание 2–3 часа + 40–50 минут варки вместо
-  нереальных «20–25 минут»), фасоль (ночь или консервы), чечевица и
-  гречка названы; у говяжьих супов добавка больше не анонимна
-  (свёкла, перловка с честными 25–30 минутами, лапша 5–7 минут),
-  «Борщ и щи подавайте со сметаной» печатается только борщу и щам;
-  у «фрикадельки + вермишель» вермишель больше не теряется; пшено
-  названо в ухе из минтая; креветки в тайском супе варятся 3–4
-  минуты, а не 10–12;
-- основные блюда: «Нут нарежьте порционно» и «Креветки нарежьте
-  порционно» заменены корректной подготовкой (нут — отварной/
-  консервированный); тушёный нут варёный и тушится 10–15 минут;
-  реалистичные тайминги по белкам (креветки жарятся 3–4, запекаются
-  12–15, тушатся 5–6 минут; рыба запекается 20–25, тушится 15–20)
-  с пересчётом minutes (101 рецепт);
-- паста (14 + «Паста в сливочном соусе с курицей»): соус больше не
-  «обжарьте основу… добавьте жидкие ингредиенты» — по каждому соусу
-  свои шаги; карбонара снимается с огня перед яично-сырной смесью;
-  чечевица отваривается; возвращён потерянный шаг варки макарон у
-  сливочной пасты с курицей;
-- завтраки-тосты (5): у каждого тоста своя начинка, яйцо в тосте
-  с авокадо варится;
-- «Фаршированные кабачки»: рис полуготовый (как в фаршированных
-  перцах).
+- salads (34): instead of "Boil the add-in if required" — prep steps matched to
+  the actual composition, with times ("Boil the potatoes… 20–25 minutes",
+  hard-boiled eggs, boiling the chicken, the legumes; shrimp 3–4 minutes);
+  cutting now happens AFTER boiling; the dressing follows the composition
+  (mayonnaise for the potato ones, sour cream for the beetroot ones, oil for
+  the rest); the cheese gets cut for the cheese add-in;
+- snacks (14): "Prepare the ingredients" replaced step by step — the toast is
+  toasted, the avocado is mashed, the eggs are boiled, the hummus is whipped
+  from cooked chickpeas, the chocolate is melted, the cream is whipped;
+- soups (17): split peas (2–3 hours of soaking + 40–50 minutes of boiling
+  instead of an unrealistic "20–25 minutes"), beans (overnight or canned),
+  lentils and buckwheat now named; in the beef soups the add-in is no longer
+  anonymous (beetroot, pearl barley with an honest 25–30 minutes, noodles
+  5–7 minutes); "Serve the borscht and shchi with sour cream" is printed only
+  for borscht and shchi; in "meatballs + vermicelli" the vermicelli no longer
+  disappears; the millet is named in the pollock fish soup; the shrimp in the
+  Thai soup boil for 3–4 minutes, not 10–12;
+- main dishes: "Cut the chickpeas into portions" and "Cut the shrimp into
+  portions" replaced with proper prep (chickpeas — cooked/canned); stewed
+  chickpeas are boiled and then stewed for 10–15 minutes; realistic timings
+  per protein (shrimp are fried 3–4, baked 12–15, stewed 5–6 minutes; fish is
+  baked 20–25, stewed 15–20) with `minutes` recomputed (101 recipes);
+- pasta (14 + "Pasta in cream sauce with chicken"): the sauce is no longer
+  "sauté the base… add the liquid ingredients" — every sauce gets its own
+  steps; the carbonara comes off the heat before the egg-and-cheese mixture;
+  the lentils are boiled; the lost pasta-boiling step is back in the creamy
+  chicken pasta;
+- breakfast toasts (5): each toast has its own topping; the egg in the avocado
+  toast is boiled;
+- "Stuffed zucchini": the rice is half-cooked (as in the stuffed peppers).
 
-### Инфраструктура
+### Infrastructure
 
-- генератор: новый валидатор `validate_cooking_coverage` — крупы/
-  бобовые обязаны быть упомянуты в шагах (potato/beetroot/egg/
-  shrimp/chicken — в салатах и перекусах), регрессия невозможна;
-- опечатка в note ассета («Панtry» → «Pantry»), generated_at →
-  2026-11-01;
-- согласовано с инвариантами equipment-тестов: детекция духовки
-  по-прежнему 102 рецепта (свекольный prep без слова «запек»),
-  больших духовочных ровно два (r0536, r0539), слова «прогрейте»
-  в базе нет (паста — «подогрейте»), тост-контроль r0102 ловит
-  тостер.
+- generator: a new validator, `validate_cooking_coverage` — grains/legumes
+  must be mentioned in the steps (potato/beetroot/egg/shrimp/chicken — in
+  salads and snacks), making regression impossible;
+- a typo in the asset note ("Панtry" → "Pantry"), generated_at → 2026-11-01;
+- consistent with the equipment-test invariants: oven detection is still 102
+  recipes (the beetroot prep contains no "запек" word), the big-oven dishes
+  are exactly two (r0536, r0539), the word "прогрейте" ("warm through") is
+  absent from the database (pasta uses "подогрейте"), the r0102 toast control
+  catches the toaster.
 
 ## [0.6.10] — 2026-11-01
 
-Директива владельца: «настраиваемый состав в профиле» — развитие
-составных приёмов v0.6.9: шаблон курсов обеда и ужина больше не
-захардкожен, пользователь сам решает, из каких блюд собирается приём.
+Owner directive: "a configurable composition in the profile" — a continuation
+of the multi-course meals of v0.6.9: the lunch and dinner course template is
+no longer hardcoded; the user decides which dishes a meal is assembled from.
 
-### Добавлено: состав приёмов пищи настраивается в профиле
+### Added: meal composition is configurable in the profile
 
-- новый экран профиля секция «Состав приёмов пищи»: для обеда и ужина
-  фильтры-чипы «Первое», «Салат», «Десерт» плюс заблокированный чип
-  «Второе» (оно всегда замыкает приём — забирает остаток калоража и
-  добирает порциями, без него состав не держит цель слота) и кнопка
-  «Вернуть по умолчанию»;
-- тип курса — `MealCourseType` (`calorie_target.dart`): first/salad/
-  dessert; доли цели слота и пороги — в `courseParams`, наборы по
-  умолчанию — `defaultCourseSides`; сборка шаблона из профиля —
-  `compositionTemplate` (тест закрепляет совпадение с эталоном
-  `composedCourses` v0.6.9);
-- семантика настройки: null — «не настраивалось» (шаблон v0.6.9),
-  слота нет в карте — шаблон по умолчанию, ПУСТОЙ набор у слота —
-  приём из одного блюда (состав отключён, добор порциями v0.6.8);
-  «ужин со всеми курсами» добавляет первое и десерт (десерт — по
-  прежнему порогу `kDessertMinSlotKcal` 950 ккал);
-- хранение: колонка `user_profile.meal_composition` (схема БД v12,
-  миграция аддитивная), JSON `{"v":1,"slots":{"lunch":[…],"dinner":[…]}}`;
-  чтение устойчиво к битым значениям (неизвестные слоты/курсы
-  отбрасываются, мусор читается как null — как у аллергенов и техники).
+- a new profile screen section, "Meal composition": for lunch and dinner,
+  filter chips "First course", "Salad", "Dessert" plus a locked "Main course"
+  chip (it always closes the meal — it takes the rest of the calorie budget
+  and tops up with servings; without it the composition cannot hold the slot
+  target) and a "Reset to default" button;
+- the course type is `MealCourseType` (`calorie_target.dart`):
+  first/salad/dessert; slot-target shares and thresholds live in
+  `courseParams`, the default sets in `defaultCourseSides`; assembling the
+  template from the profile is `compositionTemplate` (a test pins the match
+  with the v0.6.9 reference `composedCourses`);
+- the semantics of the setting: null — "never configured" (the v0.6.9
+  template); a slot missing from the map — the default template; an EMPTY set
+  for a slot — a single-dish meal (composition off, serving top-up from
+  v0.6.8); "dinner with all courses" adds the first course and dessert
+  (dessert — still behind the `kDessertMinSlotKcal` threshold of 950 kcal);
+- storage: the `user_profile.meal_composition` column (DB schema v12, additive
+  migration), JSON `{"v":1,"slots":{"lunch":[…],"dinner":[…]}}`; reading is
+  resilient to corrupted values (unknown slots/courses are dropped, garbage
+  reads as null — same as allergens and equipment).
 
-### Совместимость
+### Compatibility
 
-- профили до v0.6.10 (колонка NULL) продолжают работать по шаблону
-  v0.6.9 — поведение не меняется; завтрак и перекус по-прежнему
-  собираются из одного блюда с добором порциями (пул базы
-  одно-категорийный, состав там не собирается).
+- profiles from before v0.6.10 (a NULL column) keep working on the v0.6.9
+  template — the behavior does not change; breakfast and snack are still
+  assembled from a single dish with serving top-up (the pool there is
+  single-category, no composition is assembled for them).
 
 ## [0.6.9] — 2026-10-31
 
-Директива владельца: «можно в один приём пищи вместо того чтобы
-увеличивать кол-во порций одного блюда добавить просто несколько блюд,
-например первое, второе, десерт, салат и т.д.»
+Owner directive: "can a single meal, instead of increasing the number of
+servings of one dish, simply include several dishes — e.g. a first course, a
+main, a dessert, a salad, etc.?"
 
-### Добавлено: составные приёмы пищи
+### Added: multi-course meals
 
-- обед и ужин с целью слота ≥ 550 ккал (`kComposeMinSlotKcal`)
-  собираются из НЕСКОЛЬКИХ блюд по шаблонам курсов
-  (`composedCourses`): обед — первое (суп) + второе (main/гарнир) +
-  салат, при цели ≥ 950 ккал добавляется десерт; ужин — второе +
-  салат;
-- боковые курсы подбираются по своим долям цели и готовятся ровно
-  в одну порцию — разнообразие вместо «×2 салата»; курс пропускается,
-  если его цель < 100 ккал, пул пуст после фильтров или приём мал
-  для курса (`MealCourse.minSlotKcal` у десерта);
-- «второе» — единственный обязательный курс: забирает весь остаток
-  цели после факта боковых блюд и добирает недобор порциями
-  (v0.6.8); резерв в полдоли «второго» не даёт боковым курсам съесть
-  его часть;
-- порядок подачи закреплён (`courseServingRank`): первое → второе →
-  салат → десерт;
-- каждое блюдо приёма — самостоятельная запись `planned_meals`
-  с общим `slot_order`: схема БД не менялась, покупки, списание
-  запаса и пометки считаются блюдо за блюдом (следующий курс видит
-  остаток холодильника после предыдущих и штрафуется за пересечение
-  «семей» с ними);
-- фактические числа (реальная база, пустой холодильник, seed 1):
-  при цели 2000 ккал/день — обед из 3 блюд, медиана дня 2009;
-  при 2750 — обед из 4 блюд (с супом и десертом), медиана 2768;
-  при 1200 — слоты ниже порога остаются одиночными, медиана 1197;
-- завтрак и перекус шаблона не имеют: одиночное блюдо с добором
-  порциями (каша ×2 — естественный формат);
-- фолбэк сохранён: малая цель, бедный пул (узкие лечебные столы),
-  слот без шаблона — прежняя схема «одно блюдо × порции»;
-- UI «Мое меню»: блюда одного приёма группируются под общим
-  заголовком слота («Обед · 1098 ккал») со строками блюд без
-  повторной подписи слота; порции/пометки «срочно»/«замена»/
-  «содержит» — на строках блюд;
-- тесты: 549 → 560 (шаблоны курсов, состав обеда/ужина, порядок
-  подачи, одна порция у боковых курсов, калораж состава у цели
-  слота, одиночные слоты при малом калораже); тест спроса на рис
-  (AI-5) переведён на масштабированные граммы — в составных приёмах
-  блюдо планируется не в «родные» порции рецепта.
+- lunch and dinner with a slot target ≥ 550 kcal (`kComposeMinSlotKcal`) are
+  assembled from SEVERAL dishes according to course templates
+  (`composedCourses`): lunch — a first course (soup) + a main (main
+  dish/side) + a salad, with a target ≥ 950 kcal a dessert is added; dinner —
+  a main + a salad;
+- side courses are picked to their own shares of the target and are always
+  cooked as exactly one serving — variety instead of "×2 salads"; a course is
+  skipped when its target is < 100 kcal, the pool is empty after the filters,
+  or the meal is too small for the course (`MealCourse.minSlotKcal` on the
+  dessert);
+- the "main" is the only mandatory course: it takes the entire remaining
+  target after the side dishes' fact and tops up the shortfall with servings
+  (v0.6.8); a half-share reserve of the "main" keeps the side courses from
+  eating into its part;
+- the serving order is pinned (`courseServingRank`): first course → main →
+  salad → dessert;
+- every dish of a meal is a standalone `planned_meals` row with a shared
+  `slot_order`: the DB schema did not change; shopping, stock deduction and
+  marks are counted dish by dish (the next course sees what is left of the
+  fridge after the previous ones and is penalized for overlapping "families"
+  with them);
+- actual numbers (real database, empty fridge, seed 1): with a target of
+  2000 kcal/day — a 3-dish lunch, day median 2009; with 2750 — a 4-dish lunch
+  (with soup and dessert), median 2768; with 1200 — slots below the threshold
+  stay single, median 1197;
+- breakfast and snack have no template: a single dish with serving top-up
+  (porridge ×2 is the natural format);
+- the fallback is preserved: a low target, a thin pool (narrow therapeutic
+  tables), a slot without a template — the previous "one dish × servings"
+  scheme;
+- the "My menu" UI: the dishes of one meal are grouped under a common slot
+  header ("Lunch · 1098 kcal") with dish rows and no repeated slot label;
+  servings/marks "urgent"/"substitution"/"contains" live on the dish rows;
+- tests: 549 → 560 (course templates, lunch/dinner composition, serving
+  order, one serving for the side courses, the composition's calories against
+  the slot target, single slots at a low calorie target); the rice-demand
+  test (AI-5) moved to scaled grams — in multi-course meals a dish is planned
+  not in the recipe's "native" servings.
 
 ## [0.6.8] — 2026-10-31
 
-Две директивы владельца: (1) «приложение генерирует рацион с недобором
-калорий, в какие-то дни даже в 3 раза (выбрано 2750 ккал, сгенерировал
-на 810)»; (2) «не все ингредиенты удобно мерить по весу — нужны
-чайные/столовые ложки (соль, сахар), штуки (яйца), дольки, зубчики;
-граммы оставить для точности — например "сахар 2 чайных ложки / x г"»,
-для английского — свои устоявшиеся бытовые названия.
+Two owner directives: (1) "the app generates a diet with a calorie shortfall —
+on some days as much as 3× (2750 kcal selected, it generated 810)"; (2) "not
+every ingredient is convenient to measure by weight — teaspoons/tablespoons
+are needed (salt, sugar), pieces (eggs), wedges, cloves; keep grams for
+precision — e.g. 'sugar: 2 teaspoons / x g'"; English gets its own
+established household names.
 
-### Исправлено: недобор калорий плана
+### Fixed: the plan's calorie shortfall
 
-- причина: план брал ровно ОДНУ порцию на слот (`PlannedMeal.kcal =
-  recipe.kcal`), а скоринг не мог дотянуть лёгкие блюда до цели;
-  медиана завтрака базы — 403 ккал, перекуса — 216: при цели 2750
-  день системно падал до трети цели;
-- добор порциями (`PlannedMeal.servings`, v0.6.8): число порций
-  подбирается под целевой калораж слота (`plannedServingsFor`,
-  потолок `kMaxPlannedServings = 3`), штраф калорийности считается
-  по ИТОГУ порций — плотные блюда выигрывают у слишком лёгких;
-- инвариант семантики: КБЖУ задано НА ПОРЦИЮ (× servings), ингредиенты —
-  НА ВЕСЬ РЕЦЕПТ (× servings / recipe.servings); смешение дало бы ровно
-  вдвое заниженный калораж (поймано прогоном-пробником до коммита);
-- фактические числа после фикса (реальная база, пустой холодильник,
-  4 схемы приёмов × 10 сидов × 7 дней): медиана отклонения дня от цели
-  −0.1…+0.9%, 95-й перцентиль −9.2%, худший день −32% (конец недели,
-  анти-повторы разнообразия — честно показывается варнингом > 15%);
-- масштабировано всё, что потребляет порции: КБЖУ дня, список покупок
-  (потребность из приёмов плана), списание запаса при подборе,
-  дефициты «докупить ≈N г»;
-- схема БД v11: `planned_meals.servings INTEGER NOT NULL DEFAULT 1` —
-  сохранённые планы до v0.6.8 читаются как одна порция, как раньше;
-- UI: «Обед · 1056 ккал · ×2 порции» в карточке приёма; карточка
-  рецепта из плана открывается в масштабе плана (чипы, КБЖУ,
-  ингредиенты, «Приготовил»).
+- the cause: the plan took exactly ONE serving per slot (`PlannedMeal.kcal =
+  recipe.kcal`), and scoring could not pull light dishes up to the target;
+  the database's breakfast median is 403 kcal, the snack's — 216: with a
+  target of 2750 the day systematically fell to a third of the target;
+- serving top-up (`PlannedMeal.servings`, v0.6.8): the number of servings is
+  fitted to the slot's calorie target (`plannedServingsFor`, ceiling
+  `kMaxPlannedServings = 3`); the calorie-density penalty is counted on the
+  TOTAL of the servings — dense dishes win against overly light ones;
+- the semantics invariant: calories/macros are PER SERVING (× servings),
+  ingredients are FOR THE WHOLE RECIPE (× servings / recipe.servings); mixing
+  them up would give a calorie total exactly halved (caught by a smoke run
+  before the commit);
+- actual numbers after the fix (real database, empty fridge, 4 meal schemes ×
+  10 seeds × 7 days): the median deviation of a day from the target
+  −0.1…+0.9%, the 95th percentile −9.2%, the worst day −32% (the end of the
+  week, the variety anti-repetition — honestly surfaced as a > 15% warning);
+- everything that consumes servings is scaled: the day's calories/macros, the
+  shopping list (the demand from the planned meals), the stock deduction
+  during picking, the "buy ≈N g more" deficits;
+- DB schema v11: `planned_meals.servings INTEGER NOT NULL DEFAULT 1` — saved
+  plans from before v0.6.8 read as one serving, as before;
+- UI: "Lunch · 1056 kcal · ×2 servings" on the meal card; a recipe card opened
+  from the plan renders at plan scale (chips, calories/macros, ingredients,
+  "Cooked").
 
-### Добавлено: бытовые меры ингредиентов
+### Added: household measures for ingredients
 
-- `lib/core/household_measures.dart`: таблица на 58 ключей базы
-  (96 всего) — соль/специи щепотками и ложками, сахар ложками и
-  стаканом, яйца штуками, чеснок зубчиками, лимон дольками, хлеб
-  ломтиками, зелень пучками, творог/тофу пачками, ягоды горстями,
-  крупы стаканами и т.д.; для остальных ключей (мясо, рыба, сыры) —
-  только граммы, им взвешивание и положено;
-- формат строки: «2 чайные ложки / 12 г» — бытовая мера плюс точные
-  граммы; доли кулинарные (¼ ⅓ ½ ⅔ ¾), счётные — половинками и
-  целыми, от трёх штук целыми; хвосты к целому («5 г соли» →
-  «1 чайная ложка»), мельче половины ложки/штуки — честные граммы;
-- RU-склонения (1 чайная ложка / 2 чайные ложки / 5 чайных ложек,
-  дробные — родительный ед.ч.: «½ стакана», «1½ столовой ложки»);
-  EN — устоявшиеся бытовые меры: teaspoon/tablespoon/cup, clove,
-  slice, pinch, bunch, wedge, а вместо безликого "piece" —
-  существительное продукта («2 eggs», «1 onion», «8 leaves»);
-- подсказка «Бытовые меры приблизительны — для точности ориентируйтесь
-  на граммы» под списком ингредиентов; l10n: `recipeHouseholdNote`,
-  `menuPlannedServings` — ru и en;
-- «Приготовил» масштабирует списание к запланированным порциям
-  (`DeductionPlan.build(gramsScale: …)`), штучные позиции — по-прежнему
-  по одной с правкой пользователя.
+- `lib/core/household_measures.dart`: a table for 58 database keys (96 in
+  total) — salt/spices by pinches and spoons, sugar by spoons and by cup,
+  eggs by piece, garlic by clove, lemon by wedge, bread by slice, herbs by
+  bunch, cottage cheese/tofu by pack, berries by the handful, grains by the
+  cup, etc.; for the remaining keys (meat, fish, cheeses) — grams only;
+  weighing is what they are due anyway;
+- the line format: "2 teaspoons / 12 g" — a household measure plus exact
+  grams; fractions are culinary (¼ ⅓ ½ ⅔ ¾); countables go in halves and
+  wholes, whole ones from three pieces up; tails round to a whole ("5 g of
+  salt" → "1 teaspoon"); below half a spoon/piece — honest grams;
+- RU inflections (1 чайная ложка / 2 чайные ложки / 5 чайных ложек; fractions
+  take the genitive singular: "½ стакана", "1½ столовой ложки"); EN uses the
+  established household measures: teaspoon/tablespoon/cup, clove, slice,
+  pinch, bunch, wedge — and instead of the faceless "piece", the product noun
+  ("2 eggs", "1 onion", "8 leaves");
+- the hint "Household measures are approximate — for precision, go by the
+  grams" under the ingredient list; l10n: `recipeHouseholdNote`,
+  `menuPlannedServings` — ru and en;
+- "Cooked" scales the deduction to the planned servings
+  (`DeductionPlan.build(gramsScale: …)`); countable items are still one at a
+  time, with user correction.
 
-### Тесты
+### Tests
 
-- бытовые меры (18): подбор меры и пороги, RU/EN формы и склонения,
-  дроби, откат к граммам, покрытие ключей таблицы реальной базой
-  (опечатка в ключе = мёртвая мера);
-- порции планера: `plannedServingsFor` (потолок/пол), масштаб КБЖУ
-  против граммов, регрессия «2750 → не ниже 70% цели, медиана ±10%»
-  на реальной базе, stub «лёгкий рецепт добирается до цели слота»;
-- DAO: roundtrip servings, kcal записи = итог порций, строка без
-  servings (запись старой версии) читается как 1;
-- миграция v10 → v11: DEFAULT 1 на старых строках, запись порций
-  переживает чтение;
-- списание: gramsScale умножает весовую потребность, штучное не
-  трогается.
+- household measures (18): measure picking and thresholds, RU/EN forms and
+  inflections, fractions, the fallback to grams, the table keys covered
+  against the real database (a typo in a key = a dead measure);
+- planner servings: `plannedServingsFor` (ceiling/floor), the macro scaling
+  against grams, the regression "2750 → no lower than 70% of the target,
+  median ±10%" on the real database, a stub "a light recipe tops up to the
+  slot target";
+- DAO: the servings roundtrip, a row's kcal = the servings total, a row
+  without servings (an old-version record) reads as 1;
+- migration v10 → v11: DEFAULT 1 on old rows; a written servings value
+  survives reading;
+- deduction: gramsScale multiplies the weight demand; countable items are not
+  touched.
 
 ## [0.6.7] — 2026-10-31
 
-Гриль и пароварка в технике + разбор «всё ли заменяемо кастрюлей со
-сковородой». Директива владельца после вопроса «какое ещё оборудование
-используется в рецептах?»: (1) проанализировать, все ли рецепты со
-специфичной техникой готовятся на стандартной кастрюле со сковородой,
-явно нереализуемые — исключать; (2) гриль и пароварку добавить в enum,
-но только как пометку — их отсутствие решаемо всегда.
+Grill and steamer join the equipment list + a review of "is everything
+replaceable by a pot and a pan". The owner's directive after the question
+"what other equipment is used in the recipes?": (1) analyze whether every
+recipe with specific equipment can be cooked on a standard pot and pan —
+the explicitly unrealizable ones are excluded; (2) grill and steamer go into
+the enum, but only as a hint — their absence is always solvable.
 
-### Разбор базы (скан 2026-10-31, 554 рецепта)
+### Database review (scan of 2026-10-31, 554 recipes)
 
-- Заменяемо кастрюлей/сковородой честно: все духовочные на 1–2 порции
-  (котлеты жарятся, «в форме» — тушатся под крышкой, печёные фрукты —
-  томятся), все 11 блендерных (толкушка/сито), все 6 тостов (шаги и
-  сами называют сухую сковороду), все 20 гриль- и все 41 паровые
-  рецепты (сковорода / кастрюля с крышкой и водой);
-- нерезервируемых рецептов ровно два — «Овсяное печенье с бананом»
-  (4 порции) и «Шарлотка с яблоками» (6): тесто на плите не готовят.
-  Они уже исключались порогом `kOvenBigServings = 4` — правило
-  подтверждено разбором и оставлено без изменений.
+- honestly replaceable by pot/pan: all the oven dishes for 1–2 servings
+  (cutlets are pan-fried, "in a baking dish" — stewed under a lid, baked
+  fruit — gently stewed), all 11 blender recipes (a masher/a sieve), all
+  6 toasts (the steps themselves mention a dry pan), all 20 grill and all
+  41 steamed recipes (a frying pan / a pot with a lid and water);
+- exactly two non-replaceable recipes — "Oat cookies with banana" (4
+  servings) and "Apple charlotte" (6): dough is not cooked on a stovetop.
+  They were already excluded by the `kOvenBigServings = 4` threshold — the
+  rule is confirmed by the review and left unchanged.
 
-### Добавлено
+### Added
 
-- **Гриль и пароварка в enum** (`KitchenEquipment.grill/steamer`):
-  чипы в онбординге, профиле и экране «Техника на кухне» (5 вместо
-  3); ключи вывода из шагов — «грил*» (без мягкого знака: в базе
-  «на грилЕ» — ключ «гриль» не нашёл бы ни одного рецепта) и
-  «пароварк*» / «на пару» с lookahead-защитой от «на пару минут»
-  (время, не готовка; в базе таких фраз нет); всегда замещаемые —
-  пометка «чем заменить», блюдо не исключается никогда;
-- **миграция списка техники** (формат v1 → v2): v0.6.4–0.6.6 писали
-  в `user_profile.equipment` голый массив ключей — чипов гриля/
-  пароварки тогда не было, их отсутствие не выражало выбор, поэтому
-  при чтении массива оба добавляются консервативно (прецедент
-  shellfish, LEG-2); пустой массив не трогается («ничего не выбрано»
-  — сознательный выбор). С v0.6.7 пишется объект
-  `{"v":2,"owned":[…]}` — снятые галочки переживают перезапуск,
-  миграция не срабатывает повторно;
-- l10n: `equipmentGrill`/`equipmentSteamer`,
-  `equipmentSubstGrillShort` (сковорода) /
-  `equipmentSubstSteamerShort` (кастрюля с крышкой) — ru и en.
+- **grill and steamer in the enum** (`KitchenEquipment.grill/steamer`):
+  chips in onboarding, the profile and the "Kitchen equipment" screen
+  (5 instead of 3); the step-extraction keys — "грил*" (without the soft
+  sign: the database has "на грилЕ" — the key "гриль" would not match a
+  single recipe) and "пароварк*" / "на пару" with a lookahead guard against
+  "на пару минут" ("for a couple of minutes" — a time, not cooking; no such
+  phrases in the database); always replaceable — a "what to use instead"
+  hint, the dish is never excluded;
+- **the equipment list migration** (format v1 → v2): v0.6.4–0.6.6 wrote a
+  bare key array into `user_profile.equipment` — grill/steamer chips did not
+  exist back then, their absence did not express a choice, so when reading
+  the array both are added conservatively (the shellfish precedent, LEG-2);
+  an empty array is left untouched ("nothing selected" — a deliberate
+  choice). From v0.6.7 an object is written: `{"v":2,"owned":[…]}` —
+  unticked items survive a restart, the migration does not fire twice;
+- l10n: `equipmentGrill`/`equipmentSteamer`, `equipmentSubstGrillShort`
+  (a frying pan) / `equipmentSubstSteamerShort` (a pot with a lid) — ru
+  and en.
 
-### Тесты
+### Tests
 
-- вывод: «обжарьте на гриле» → grill, «готовьте на пару» /
-  «в пароварке» → steamer, «на пару минут» → пусто (lookahead),
-  «на пару 20 минут» → steamer;
-- gaps: grill/steamer замещаемы всегда (servings 8 не блокирует);
-- контрольные рецепты r0144 (гриль), r0272 (пар), r0330
-  (oven+steamer); инварианты базы: 20 гриль- и 41 паровых;
-- миграция: v1-массив +grill/+steamer, пустой не тронут, v2-объект
-  читается как есть, null остаётся null.
+- extraction: "обжарьте на гриле" → grill, "готовьте на пару" /
+  "в пароварке" → steamer, "на пару минут" → nothing (the lookahead),
+  "на пару 20 минут" → steamer;
+- gaps: grill/steamer are always replaceable (servings 8 does not block);
+- the control recipes r0144 (grill), r0272 (steam), r0330 (oven+steamer);
+  database invariants: 20 grill and 41 steamed;
+- migration: a v1 array gains +grill/+steamer, an empty one is untouched, a
+  v2 object reads as is, null stays null.
 
-Предыдущие изменения (кумулятивно с 0.6.3) — в описании релиза
-v0.6.6: релизы 0.6.3–0.6.5 не собирались (теги обрывались на v0.6.2).
+Previous changes (cumulative since 0.6.3) — in the v0.6.6 release
+description: releases 0.6.3–0.6.5 were not built (the tag chain broke off
+at v0.6.2).
 
 ## [0.6.6] — 2026-10-30
 
-Ремонт доступа к технике: репорт владельца «не могу поменять
-оборудование в приложении — нет вкладки». Редактор техники существовал
-с v0.6.4, но жил в самом низу длинного экрана «Профиль питания» (после
-калоража, БЖУ, диет, аллергенов, столов Певзнера и нелюбимых продуктов)
-и не находился.
+Equipment access repair: the owner's report "can't change the equipment in
+the app — there's no tab". The equipment editor has existed since v0.6.4,
+but it lived at the very bottom of the long "Nutrition profile" screen
+(after the calories, macros, diets, allergens, Pevzner therapeutic diet
+tables and disliked foods) and could not be found.
 
-- **Настройки → «Техника на кухне»** — отдельная плитка в разделе
-  «Профиль питания»: подзаголовок показывает текущий список (или
-  «Вся техника есть» для профилей до v0.6.4, «Ничего не выбрано —
-  работают замены» для пустого), тап открывает компактный экран с теми
-  же чипами; сохраняется только поле `equipment`, остальные поля
-  профиля не затрагиваются.
-- **kAppVersion 0.6.4 → 0.6.5** (хотфикс ea77de7): релизный коммит
-  v0.6.5 поднял версию в pubspec, но не константу — VER-1 держал CI
-  красным три прогона, собранная v0.6.5 показывала в приложении
-  «0.6.4».
+- **Settings → "Kitchen equipment"** — a separate tile in the "Nutrition
+  profile" section: the subtitle shows the current list (or "All equipment
+  available" for profiles from before v0.6.4, "Nothing selected —
+  substitutions apply" for an empty one); a tap opens a compact screen with
+  the same chips; only the `equipment` field is saved, the rest of the
+  profile fields are untouched.
+- **kAppVersion 0.6.4 → 0.6.5** (the hotfix ea77de7): the v0.6.5 release
+  commit bumped the version in pubspec but not the constant — VER-1 kept
+  CI red for three runs, the built v0.6.5 showed "0.6.4" in the app.
 
 ## [0.6.5] — 2026-10-29
 
-Ясность шагов: техника называется явно («на чём» и «как»). Продолжение
-репортов владельца к v0.6.4: (1) шаг панкейков «Выпекайте маленькие
-панкейки…» не называл технику и читался как «только в духовке» — на деле
-это жарка на сковороде; (2) «прогрейте» в супах/пастах/соусах так же
-невнятно, как было в кашах — не сказано, что греть, на чём и как.
+Step clarity: the equipment is named explicitly ("on what" and "how"). A
+continuation of the owner's reports to v0.6.4: (1) the pancake step "Bake
+small pancakes…" named no equipment and read as "oven only" — in fact it is
+pan-frying; (2) "warm through" in soups/pastas/sauces was as unclear as it
+had been in porridges — nothing said what to heat, on what, and how.
 
-### Исправлено
+### Fixed
 
-- **Панкейки (r0001)**: «Выпекайте…» → «Обжаривайте маленькие панкейки
-  на разогретой сковороде с маслом по 1–2 минуты с каждой стороны».
-  Духовка для панкейков не нужна — сбивающая формулировка убрана;
-- **«Прогрейте» → явные действия** (41 шаг с ru/en-зеркалами):
-  супы (7 шт.) — «Поварите ещё 3–5 минут в кастрюле на слабом огне»;
-  куриный суп — «Поварите всё вместе в кастрюле ещё 5 минут»;
-  бефстроганов — «Соедините всё в сковороде… тушите 5 минут»;
-  макароны по-флотски — «Добавьте макароны в сковороду к фаршу…»;
-  пасты (14 шт.) — «Обжарьте основу на сковороде… потушите 3–5 минут»
-  и «Выложите пасту в сковороду к соусу… перемешайте на среднем огне»;
-  сливочная паста с курицей — «томите соус на сковороде»;
-  тофу — «готовьте на сковороде 2 минуты, помешивая»;
-- en-шаги синхронизированы (heat → fry/simmer/toss с техникой);
-- генератор (`scripts/gen/*`) синхронизирован с новым текстом, чтобы
-  перегенерация не вернула «прогрейте»; метаданное `count` приведено
-  к фактическому числу рецептов (554, прежде — устаревшие 541);
-- `equipment.dart`: комментарий о духовочных приведён к факту базы —
-  духовочных 102, больших ровно два (печенье, шарлотка), фильтр
-  действительно срабатывает;
-- тесты: guard «в базе нет „прогрейте“» расширен с завтраков на всю
-  базу + новый guard «каждый шаг с „выпек“ называет сковороду».
+- **Pancakes (r0001)**: "Bake…" → "Fry the small pancakes in a heated,
+  oiled frying pan, 1–2 minutes per side". No oven is needed for pancakes —
+  the misleading wording is gone;
+- **"Warm through" → explicit actions** (41 steps with ru/en mirrors):
+  soups (7) — "Simmer for another 3–5 minutes in a pot over low heat"; the
+  chicken soup — "Simmer everything together in the pot for another
+  5 minutes"; beef stroganoff — "Combine everything in the pan… simmer for
+  5 minutes"; navy-style pasta — "Add the pasta to the pan with the ground
+  meat…"; pastas (14) — "Sauté the base in a pan… simmer for 3–5 minutes"
+  and "Add the pasta to the pan with the sauce… stir over medium heat";
+  the creamy chicken pasta — "let the sauce gently simmer in the pan";
+  tofu — "cook in a pan for 2 minutes, stirring";
+- the en steps are synchronized (heat → fry/simmer/toss, with the
+  equipment);
+- the generator (`scripts/gen/*`) is synchronized with the new wording so
+  that regeneration cannot bring "прогрейте" back; the `count` metadata is
+  aligned with the actual number of recipes (554, formerly a stale 541);
+- `equipment.dart`: the comment about oven dishes is aligned with the
+  database reality — 102 oven dishes, exactly two big ones (the cookies,
+  the charlotte), the filter does actually fire;
+- tests: the "no 'прогрейте' in the database" guard extended from
+  breakfasts to the whole database + a new guard "every step with 'выпек'
+  names a pan".
 
 ## [0.6.4] — 2026-10-29
 
-Техника на кухне: онбординг спрашивает, какая техника есть (духовка,
-блендер, тостер), и планер подбирает блюда под неё. Блюда без нужной
-техники не пропадают: если есть разумная замена — предлагаются с пометкой
-«чем заменить» (духовка → плита, блендер → толкушка, тостер → сухая
-сковорода); исключаются только большие духовочные блюда (4+ порций) —
-их без духовки не приготовить. Схема БД — v10 (`user_profile.equipment`).
-Заодно исправлены сбивающие формулировки «прогрейте» в кашах (репорт
-владельца: каша только что сварена и горячая).
+Kitchen equipment: onboarding asks what equipment you have (an oven, a
+blender, a toaster), and the planner picks dishes to match. Dishes without
+the required equipment do not vanish: if a reasonable substitution exists,
+they are offered with a "what to use instead" hint (oven → stovetop,
+blender → masher, toaster → dry frying pan); only the big oven dishes
+(4+ servings) are excluded — there is no way to cook them without an oven.
+DB schema — v10 (`user_profile.equipment`). Along the way, the misleading
+"warm through" wording in porridges was fixed (the owner's report: the
+porridge has just been cooked and is hot).
 
-### Добавлено
+### Added
 
-- **Шаг онбординга «Какая техника есть на кухне?»**: всё выбрано по
-  умолчанию — пользователь снимает галочки с отсутствующего; «Пропустить»
-  = «всё есть». Донастройка — Профиль → «Техника на кухне».
-- **Вывод требований по шагам рецепта** (`lib/ai/equipment.dart`, runtime,
-  без перегенерации базы): «духовк*»/«запек*» → духовка, «блендер*»,
-  «тостер*». Ловушки учтены: «выпекайте панкейки» — жарка на сковороде,
-  техника из названий не выводится.
-- **Правила замены**: замещаемое отсутствие — блюдо в плане с мягким
-  штрафом скоринга (−12) и пометкой «замена: духовка → плита» в списке
-  блюд и карточкой в деталях рецепта; духовка для блюда на 4+ порций —
-  жёсткий фильтр с человеческой причиной в отчёте («нет техники:
-  духовка — блюдо большое, замене не подлежит»).
-- **Миграция БД v10**: `user_profile.equipment` (JSON-массив, nullable).
-  null = «неизвестно/всё есть» — профили до v0.6.4 работают без
-  изменений; явный пустой список = «техники нет».
-- **Бэкап formatVersion 2**: экспорт пишет полные строки, поэтому колонка
-  equipment попадает в копию автоматически; старое приложение чисто
-  отклоняет новый файл (newerVersion), новое читает и старые копии.
+- **the onboarding step "What kitchen equipment do you have?"**:
+  everything is selected by default — the user unticks what is missing;
+  "Skip" = "everything is there". For later tuning: Profile → "Kitchen
+  equipment".
+- **requirement extraction from recipe steps** (`lib/ai/equipment.dart`,
+  runtime, no database regeneration): "духовк*"/"запек*" → oven,
+  "блендер*", "тостер*". The traps are handled: "bake the pancakes" is
+  pan-frying; equipment is not derived from dish titles.
+- **substitution rules**: a replaceable absence — the dish stays in the
+  plan with a soft scoring penalty (−12) and a "substitution: oven →
+  stovetop" mark in the dish list and on the card in the recipe details;
+  an oven for a 4+ serving dish — a hard filter with a human-readable
+  reason in the report ("no equipment: oven — the dish is large and cannot
+  be substituted").
+- **the DB migration v10**: `user_profile.equipment` (a JSON array,
+  nullable). null = "unknown/everything available" — profiles from before
+  v0.6.4 work without changes; an explicit empty list = "no equipment".
+- **the backup formatVersion 2**: the export writes full rows, so the
+  equipment column lands in the copy automatically; the old app cleanly
+  rejects the new file (newerVersion), the new app reads older copies too.
 
-### Исправлено
+### Fixed
 
-- Кашам (r0542, r0544–r0547) «Добавьте … и прогрейте N минут» заменено на
-  «…перемешайте и поварите ещё N минут» — каша уже горячая, «прогреть»
-  вводило в заблуждение. Супы/соусы не тронуты: там «прогреть» после
-  соединения компонентов — корректный кулинарный термин.
-
+- for the porridges (r0542, r0544–r0547), "Add … and warm through for N
+  minutes" was replaced with "…stir and simmer for another N minutes" — the
+  porridge is already hot, "warm through" was misleading. Soups/sauces are
+  untouched: there, "warm through" after combining the components is a
+  correct culinary term.
 ## [0.6.3] — 2026-10-29
 
-Экспорт/импорт данных — офлайн-замена облачного бэкапа: один JSON-файл,
-который пользователь переносит сам (мессенджер, Диск, папка загрузок).
-Схема БД — без изменений (v9); тестов 467 → 485. Запланированные ранее
-«Историки цен» (Kroger/Open Prices в History) сняты с повестки —
-вместо них по решению владельца сделан перенос данных.
+Data export/import — an offline replacement for the cloud backup: a single
+JSON file the user moves themselves (a messenger, a cloud drive, the
+downloads folder). DB schema — unchanged (v9); tests 467 → 485. The
+previously planned "price historians" (Kroger/Open Prices in History) are
+off the agenda — replaced, by the owner's decision, with data portability.
 
-### Добавлено
+### Added
 
-- **Экспорт резервной копии**: Настройки → «Данные» → «Экспорт данных».
-  В конверт `formatVersion: 1` входят «сырые» строки SQLite: продукты
-  (с ценой/валютой), профиль питания (диеты, нелюбимые, лечебные
-  столы), сохранённые планы меню со списками покупок (снимки рецептов —
-  планы самодостаточны), офлайн-кэш штрих-кодов, а также не-секретные
-  настройки (тема, язык, напоминания, магазин источника цен). Файл
-  `smart_fridge_backup_ГГГГММДД_ЧЧММ.json` уходит в системный шаринг
-  (Share Plus) — пользователь сам выбирает место.
-- **Импорт резервной копии**: Настройки → «Данные» → «Импорт данных».
-  Выбор .json через системный пикер (SAF — без разрешений на
-  хранилище); валидация конверта и обязательных колонок — ДО стирания
-  текущих данных; замена — одна транзакция SQLite с учётом внешних
-  ключей (planned_meals/shopping_items → meal_plans), идентификаторы
-  строк сохраняются. После импорта: применение настроек, refresh
-  холодильника/профиля/истории планов, перепланирование напоминаний.
+- **backup export**: Settings → "Data" → "Export data". The
+  `formatVersion: 1` envelope carries raw SQLite rows: products (with
+  price/currency), the nutrition profile (diets, dislikes, therapeutic
+  tables), saved menu plans with their shopping lists (recipe snapshots —
+  the plans are self-sufficient), the offline barcode cache, and the
+  non-secret settings (theme, language, reminders, the price source's
+  store). The `smart_fridge_backup_YYYYMMDD_HHMM.json` file goes to the
+  system share sheet (Share Plus) — the user picks the destination.
+- **backup import**: Settings → "Data" → "Import data". A .json is picked
+  via the system picker (SAF — no storage permissions); the envelope and
+  the required columns are validated BEFORE erasing the current data; the
+  replacement is a single SQLite transaction with foreign keys respected
+  (planned_meals/shopping_items → meal_plans); row identifiers are
+  preserved. After the import: settings applied, the fridge/profile/plan
+  history refreshed, reminders rescheduled.
 
-### Безопасность
+### Security
 
-- **Секреты в бэкап не попадают (KEYS-1)**: Kroger client id/secret и
-  ключ Wegmans остаются только в secure storage — в открытом JSON им
-  не место; после импорта на новом устройстве вводятся заново.
-  Белый список ключей настроек в `SettingsController` исключает перенос
-  секретов даже при подделке файла.
-- **Отказные сценарии до wipe**: чужой файл, массив вместо объекта,
-  `formatVersion` из будущего, строки без обязательных колонок — импорт
-  отклоняется с понятным сообщением, текущие данные не трогаются.
+- **no secrets in the backup (KEYS-1)**: the Kroger client id/secret and
+  the Wegmans key stay in secure storage only — they have no place in a
+  plain JSON; after an import on a new device they are entered again. The
+  settings-key allowlist in `SettingsController` rules out secret transfer
+  even with a tampered file.
+- **failure scenarios before the wipe**: a foreign file, an array instead
+  of an object, a `formatVersion` from the future, rows without the
+  required columns — the import is rejected with a clear message, the
+  current data is untouched.
 
-### Техническое
+### Technical
 
-- Новые зависимости: `file_picker` 13.3.0 (выбор файла), `share_plus`
-  13.3.1 (системный шаринг), `path_provider` (транзитивно) — размеры
-  APK почти не меняются.
-- `BackupService` (`lib/data/backup_service.dart`) — ядро без UI;
-  `DataSection` (`lib/ui/settings/data_section.dart`) — секция
-  настроек; 18 новых тестов (`test/data/backup_test.dart`,
+- new dependencies: `file_picker` 13.3.0 (file picking), `share_plus`
+  13.3.1 (system sharing), `path_provider` (transitive) — the APK sizes
+  barely change.
+- `BackupService` (`lib/data/backup_service.dart`) — the core, no UI;
+  `DataSection` (`lib/ui/settings/data_section.dart`) — the settings
+  section; 18 new tests (`test/data/backup_test.dart`,
   `test/state/settings_backup_test.dart`).
 
 ## [0.6.2] — 2026-10-28
 
-Волна 3 внешнего аудита (38 P4) + главный запрос пользователей: русский
-OCR (OCR-1 — закрыт по-настоящему, не ограничением). Схема БД — без
-изменений (v9); тестов 425 → 460+.
+Wave 3 of the external audit (38 P4) + the users' main request: Russian OCR
+(OCR-1 — closed for real, not as a known limitation). DB schema — unchanged
+(v9); tests 425 → 460+.
 
-### Добавлено
+### Added
 
-- **Русский OCR чеков (OCR-1)**: ML Kit Text Recognition v2 поддерживает
-  только latin/chinese/devanagari/japanese/korean — кириллицы в списке
-  нет (поддержка русского из Translation/Language ID на OCR не
-  распространяется). Второй движок — **Tesseract** с моделью
-  `tessdata_fast rus` (3,7 МБ, Apache-2.0, on-device): `AutoOcrEngine`
-  сначала Tesseract (кириллица в тексте → результат берётся сразу),
-  фолбэк — ML Kit latin для латиницы; качество сравнивается числом
-  позиций, узнанных парсером чека. Вводится через экран чека без
-  настроек; фактический рост APK: arm64 39,0 → 48,8 МБ, armv7
-  31,1 → 38,8 МБ, x86_64 42,0 → 52,1 МБ (нативные библиотеки
-  Tesseract + модель).
-- **Валюта чека (SCAN-2)**: ₽/руб/р., $/usd, €/eur/евро, ₸/тенге, £/gbp
-  распознаются в тексте чека (границы слов: «рубашка» не даёт RUB,
-  «евросеть» — EUR); валюта попадает в продукты из чека.
-- **Целые цены без копеек (SCAN-4)**: «МОЛОКО 89» распознаётся как цена
-  89; 1 цифра и 4+ цифры (артикулы) не принимаются за цену.
-- **Пагинация истории планов (DATA-5)**: `PlanDao.listPlans(offset:)` —
-  планы старше 30 больше не «в базе, но недостижимы».
-- **QR-коллектор (SHARE-4)**: приём страниц вынесен в `QrChunkCollector`
-  — новая передача с тем же числом страниц больше не «залипает» на
-  слотах сломанной (та же страница с другим содержимым начинает сбор
-  заново), недобор сбрасывается по таймауту 45 с.
-- **Счётчик тестов в CI (TEST-3)**: артефакт `test_count` — фактическое
-  число тестов публикует CI, README не хранит неверифицируемое число.
-- **Позитивные фиксации (LEG-7)**: схема «личный ключ пользователя»
-  Kroger/Wegmans соответствует условиям их developer-программ; LEG-10:
-  заметка о проверке товарного знака «Умный Холодильник» при
-  коммерциализации (README).
+- **Russian receipt OCR (OCR-1)**: ML Kit Text Recognition v2 supports only
+  latin/chinese/devanagari/japanese/korean — Cyrillic is not on the list
+  (the Russian support from Translation/Language ID does not extend to
+  OCR). The second engine is **Tesseract** with the `tessdata_fast rus`
+  model (3.7 MB, Apache-2.0, on-device): `AutoOcrEngine` tries Tesseract
+  first (Cyrillic in the text → the result is taken immediately), with the
+  ML Kit latin as the fallback for Latin script; quality is compared by the
+  number of items the receipt parser recognizes. Enabled through the
+  receipt screen, no settings; the actual APK growth: arm64 39.0 → 48.8 MB,
+  armv7 31.1 → 38.8 MB, x86_64 42.0 → 52.1 MB (the Tesseract native
+  libraries + the model).
+- **receipt currency (SCAN-2)**: ₽/руб/р., $/usd, €/eur/евро, ₸/тенге,
+  £/gbp are recognized in the receipt text (word boundaries: "рубашка"
+  (shirt) does not yield RUB, "евросеть" does not yield EUR); the currency
+  reaches the products from receipts.
+- **whole prices without kopecks (SCAN-4)**: "МОЛОКО 89" (milk) is
+  recognized as a price of 89; 1 digit and 4+ digits (article numbers) are
+  not taken for a price.
+- **plan history pagination (DATA-5)**: `PlanDao.listPlans(offset:)` —
+  plans beyond the first 30 are no longer "in the database but
+  unreachable".
+- **the QR collector (SHARE-4)**: page intake moved into
+  `QrChunkCollector` — a new transmission with the same number of pages no
+  longer "sticks" to the slots of a broken one (the same page with
+  different content restarts the collection), a shortfall resets on a 45 s
+  timeout.
+- **the test counter in CI (TEST-3)**: a `test_count` artifact — CI
+  publishes the actual number of tests; README no longer stores an
+  unverifiable number.
+- **positive attestations (LEG-7)**: the "user's own key" scheme for
+  Kroger/Wegmans matches the terms of their developer programs; LEG-10: a
+  note on checking the "Умный Холодильник" ("Smart Fridge") trademark upon
+  commercialization (README).
 
-### Исправлено
+### Fixed
 
-- **Планер**: джиттер детерминирован парой «блюдо × слот × зерно»
-  (FNV-1a) — раньше зависел от порядка обхода кандидатов (AI-6);
-  `LocalLlmPlanner` — живое звено цепи планировщика в main.dart, а не
-  мёртвый каркас (AI-8); «не люблю соль» больше не исключает фасоль —
-  сравнение по токенам, а не подстроке (AI-10); has_fish=false у 32
-  ракообразных/моллюских рецептов (креветки/кальмары — не рыба;
-  генератор исправлен синхронно) (REC-4); инвариант-тест «нет мёртвых
-  ключей словаря» — 7 «неиспользуемых» ключей живут в категоризации
-  штрих-кодов (REC-5).
-- **Данные**: ленивое открытие БД под Future-замком — двойной open при
-  старте больше не гонка (DATA-3); `ProfileDao.save` сам сохраняет
-  created_at существующей строки (DATA-4).
-- **Сеть/источники цен**: значения, попадающие в ПУТЬ URL (штрих-код
-  OFF, SAP-код Пятёрочки, store/sku Wegmans), валидируются цифрами
-  (NET-4); `throwNetwork` различает network и unexpected→unknown вместо
-  мёртвой одинаковой ветки (NET-5); Wegmans `wasPrice/promoPrice` →
-  oldPrice — скидки видны как «было/стало» (NET-8); Aldi «1.199,00 €»
-  больше не 1.199 € — немецкий формат тысяч (NET-9).
-- **Чеки**: «0 х Молоко» не даёт ноль позиций (SCAN-3).
-- **QR/шаринг**: расхождение заголовка «n» с фактом = битая передача
-  (SHARE-3); битая дата больше не «сегодня» — позиция отбрасывается и
-  считается в `invalidCount` (SHARE-2); ручная навигация выключает
-  автопрокрутку QR (UI-14).
-- **UI/доступность**: «г» в покупках из ARB (UI-10); диапазон поля
-  калоража = диапазону слайдера 1200–3500 (UI-11); контроллер диалога
-  ручного ввода диспозится (UI-12); снятие последнего чипа дней пушей
-  объясняет отказ, а не молчит (UI-13); TalkBack-действия «съел»/
-  «удалить» на карточках холодильника (UI-15); ключ Wegmans маскируется
-  (SEC-3).
-- **Напоминания**: `granted ?? true` → `?? false` — null платформы не
-  считается разрешением (NOTIF-5); даты в пушах локализуются —
-  `initializeDateFormatting('ru')` на старте, ISO-запасной вид больше
-  не постоянный (ST-3); `refresh()` с неизменными входами не делает
-  полный resync пушей — отпечаток продуктов/настроек/локали/дня (ST-6).
-- **Инфра**: gradle 4G/1G вместо 8G/4G, не влезавших в раннеры (PLAT-5);
-  SECURITY.md перестал хардкодить версию; poll_gh_runs.py берёт токен
-  из GH_TOKEN, а не из URL remote (INFRA-7); adaptive icon (PLAT-3) и
-  UA OFF с kAppVersion (PLAT-4) закрыты в волнах 1–2 — отмечены.
+- **planner**: the jitter is deterministic per the "dish × slot × seed"
+  tuple (FNV-1a) — it used to depend on the candidate traversal order
+  (AI-6); `LocalLlmPlanner` is a live link in the planner chain in
+  main.dart, not a dead skeleton (AI-8); "I don't like salt" no longer
+  excludes beans — the comparison is by tokens, not by substring (AI-10);
+  has_fish=false for 32 crustacean/mollusk recipes (shrimp/squid are not
+  fish; the generator fixed in sync) (REC-4); the "no dead dictionary
+  keys" invariant test — 7 "unused" keys actually live in the barcode
+  categorization (REC-5).
+- **data**: lazy DB open under a Future lock — the double open at startup
+  is no longer a race (DATA-3); `ProfileDao.save` itself preserves the
+  created_at of the existing row (DATA-4).
+- **network/price sources**: values that reach the URL PATH (the OFF
+  barcode, the Pyaterochka SAP code, the Wegmans store/sku) are validated
+  as digits (NET-4); `throwNetwork` distinguishes network from
+  unexpected→unknown instead of a dead identical branch (NET-5); Wegmans
+  `wasPrice/promoPrice` → oldPrice — discounts show as "was/now" (NET-8);
+  Aldi's "1.199,00 €" is no longer 1.199 € — the German thousands format
+  (NET-9).
+- **receipts**: "0 х Молоко" ("0 × Milk") yields no zero-count items
+  (SCAN-3).
+- **QR/sharing**: a "n" header contradicting the fact = a broken
+  transmission (SHARE-3); a corrupted date is no longer "today" — the item
+  is dropped and counted in `invalidCount` (SHARE-2); manual navigation
+  turns off the QR auto-scroll (UI-14).
+- **UI/accessibility**: the "g" unit in shopping comes from the ARB
+  (UI-10); the calorie field's range = the slider's range 1200–3500
+  (UI-11); the manual-entry dialog's controller is disposed (UI-12);
+  unticking the last push-days chip explains the refusal instead of
+  staying silent (UI-13); TalkBack "ate"/"delete" actions on the fridge
+  cards (UI-15); the Wegmans key is masked (SEC-3).
+- **reminders**: `granted ?? true` → `?? false` — a platform null is not a
+  permission (NOTIF-5); dates in pushes are localized —
+  `initializeDateFormatting('ru')` at startup, the ISO fallback look is no
+  longer permanent (ST-3); `refresh()` with unchanged inputs no longer
+  performs a full push resync — a fingerprint of products/settings/locale/
+  day (ST-6).
+- **infra**: gradle 4G/1G instead of 8G/4G, which did not fit the runners
+  (PLAT-5); SECURITY.md stopped hardcoding the version; poll_gh_runs.py
+  takes the token from GH_TOKEN, not from the remote URL (INFRA-7); the
+  adaptive icon (PLAT-3) and UA OFF with kAppVersion (PLAT-4) were closed
+  in waves 1–2 — noted.
 
-### Техническое
+### Technical
 
 - `flutter_tesseract_ocr` 0.4.31 (BSD-3) + tesseract4android (Apache-2.0)
-  + tessdata_fast rus (Apache-2.0) — NOTICE дополнен, транзитивные
-  лицензии перечислены (LEG-8).
-- Схема БД не менялась (v9); публичный API парсера чека расширен
-  (`parseReceiptDetailed`), `parseReceipt` сохранён.
+  + tessdata_fast rus (Apache-2.0) — NOTICE extended, the transitive
+  licenses listed (LEG-8).
+- the DB schema did not change (v9); the receipt parser's public API is
+  extended (`parseReceiptDetailed`), `parseReceipt` preserved.
 
 ## [0.6.1] — 2026-10-28
 
-Волна 2 внешнего аудита (40 P3 кластерами) + фирменная иконка приложения.
-394 → 425+ тестов. Схема БД v8 → v9 (валюта цены).
+Wave 2 of the external audit (40 P3 in clusters) + the app's branded icon.
+394 → 425+ tests. DB schema v8 → v9 (the price currency).
 
-### Добавлено
+### Added
 
-- **Иконка приложения** — вместо стоковой Flutter: белый холодильник
-  с продуктами и стикером «№5» на зелёном градиенте, дизайн social
-  preview; Android legacy mipmaps + adaptive (anydpi-v26, градиентный
-  фон, foreground 108–432 dp), iOS appiconset 15 размеров.
-- **Прогресс сборки индекса Mercadona (UI-8)**: «N из 152» и кнопка
-  «Остановить» в форме цены; уже скачанное сохраняется (NET-7).
-- **Сброс анонимного идентификатора Пятёрочки (SEC-4)** — кнопка
-  в настройках источника цен.
-- **Честная маркировка источников (LEG-5/6)**: Пятёрочка/Mercadona/Aldi
-  помечены «неофициальный источник» в выборе.
-- **Дисклеймер (LEG-4)**: «не заменяет консультацию врача / чтение
-  этикетки» — в онбординге (шаг аллергий/диет) и в справке профиля.
-- **Валюта цены в карточке (UI-6)**: колонка `currency` в SQLite
-  (схема v9), карточка холодильника показывает ₽/$/€ по источнику.
-- **iOS usage-описания локализованы (PLAT-1)**: en.lproj/ru.lproj
-  InfoPlist.strings для App Store-ревью.
-- **Генераторы базы рецептов в репо (INFRA-2)**: gen_recipes.py,
-  pevzner_coverage.py, enrich_recipe_diet_flags.py, gen/ — база
-  воспроизводима из репозитория.
-- **Проверка версии (VER-1)**: scripts/check_version.py сверяет
-  kAppVersion с pubspec, шаг CI падает при расхождении.
+- **the app icon** — instead of the stock Flutter one: a white fridge with
+  groceries and a "№5" sticker on a green gradient, the social-preview
+  design; Android legacy mipmaps + adaptive (anydpi-v26, a gradient
+  background, a foreground of 108–432 dp), an iOS appiconset with 15 sizes.
+- **the Mercadona index build progress (UI-8)**: "N of 152" and a "Stop"
+  button in the price form; what has already been downloaded is kept
+  (NET-7).
+- **the reset of the anonymous Pyaterochka identifier (SEC-4)** — a button
+  in the price source settings.
+- **honest source labeling (LEG-5/6)**: Pyaterochka/Mercadona/Aldi are
+  marked "unofficial source" in the picker.
+- **the disclaimer (LEG-4)**: "does not replace consulting a doctor /
+  reading the label" — in onboarding (the allergies/diets step) and in the
+  profile help.
+- **the price currency on the card (UI-6)**: a `currency` column in SQLite
+  (schema v9); the fridge card shows ₽/$/€ per the source.
+- **the iOS usage descriptions localized (PLAT-1)**: en.lproj/ru.lproj
+  InfoPlist.strings for the App Store review.
+- **the recipe database generators in the repo (INFRA-2)**:
+  gen_recipes.py, pevzner_coverage.py, enrich_recipe_diet_flags.py, gen/ —
+  the database is reproducible from the repository.
+- **the version check (VER-1)**: scripts/check_version.py compares
+  kAppVersion with pubspec; a CI step fails on a mismatch.
 
-### Исправлено
+### Fixed
 
-- **Планировщик**: side-гарниры достижимы в обеде/ужине (AI-2); супы
-  больше не выдавлены из обеда калоражем — штраф для супов/салатов
-  основных слотов ×0.3 (AI-3); просроченные продукты не «закрывают»
-  ингредиенты + предупреждение (AI-4); список покупок честно считает
-  накопленный дефицит по дням, без двойного вычета (AI-5); деривации
-  аллергенов полны на runtime — соевый соус даёт сою И пшеницу, майонез —
-  яйца (AI-9).
-- **Данные рецептов**: «Банан с шоколадом» больше не «веганский» с
-  молоком (REC-2); снят gluten_free у 28 овсяных и 5 соево-соусных
-  рецептов (REC-3); 2 майонезных салата сняты с vegan — все флаги
-  согласованы с аллергенами (инвариант-тест).
-- **Сеть**: таймаут обрывает подвисший запрос (закрытие клиента,
-  NET-2) во всех семи сервисах; ключ Wegmans в заголовке
-  Ocp-Apim-Subscription-Key вместо query-string (SEC-2, тест перевёрнут);
-  сборка Mercadona не all-or-nothing — частичный кэш каждые 10 категорий,
-  бюджет 60 с, отказ категории не аннулирует остальные (NET-7); секреты
-  Kroger/Wegmans в flutter_secure_storage с миграцией из prefs (KEYS-1).
-- **Напоминания**: сериализация sync Future-замком (NOTIF-3); diff по
-  отпечатку — правка продукта без изменения будильников не дёргает
-  zonedSchedule (NOTIF-4); фейковый планировщик + 8 тестов (NOTIF-6).
-- **QR-приём**: валидация чужого payload — quantity/БЖУ/имя/штрих-код
-  зажимаются как в ручной форме, 1e999 и гигантские имена не попадают
-  в базу (SHARE-1, враждебные тесты SHARE-5).
-- **Чеки**: стоп-слова по границам слов — «Картофель», «Пакетик чая»,
-  «Cashews», «Cardamom» больше не выбрасываются служебными стемами
-  (SCAN-1); категоризатор понимает EN-чеки (OCR).
-- **UI/l10n**: IndexedStack — вкладки сохраняют скролл/поиск/состояние
-  (UI-3); режим поиска живёт в контроллере — нет «stale-фильтра» (UI-4);
-  диалог поиска отменяем (UI-7); ошибки планера и единицы измерения
-  через ARB — EN-пользователь не видит русские хардкоды (ST-1/UI-9);
-  пуши следуют локали системы (ST-2).
+- **planner**: side garnishes are reachable at lunch/dinner (AI-2); soups
+  are no longer squeezed out of lunch by the calories — the penalty for
+  soups/salads in the main slots is ×0.3 (AI-3); expired products no longer
+  "close" ingredients + a warning (AI-4); the shopping list honestly counts
+  the deficit accumulated across days, without double subtraction (AI-5);
+  the allergen derivations are complete at runtime — soy sauce yields both
+  soy AND wheat, mayonnaise — eggs (AI-9).
+- **recipe data**: "Banana with chocolate" is no longer "vegan" with milk
+  in it (REC-2); gluten_free removed from 28 oat and 5 soy-sauce recipes
+  (REC-3); 2 mayonnaise salads taken off vegan — all the flags are now
+  consistent with the allergens (an invariant test).
+- **network**: a timeout cuts off a hung request (closing the client,
+  NET-2) in all seven services; the Wegmans key goes into the
+  Ocp-Apim-Subscription-Key header instead of the query string (SEC-2, the
+  test inverted); the Mercadona build is not all-or-nothing — a partial
+  cache every 10 categories, a 60 s budget, one category's failure does not
+  invalidate the others (NET-7); the Kroger/Wegmans secrets in
+  flutter_secure_storage with migration from prefs (KEYS-1).
+- **reminders**: sync serialization under a Future lock (NOTIF-3); a
+  fingerprint diff — editing a product without alarm changes does not
+  re-fire zonedSchedule (NOTIF-4); a fake scheduler + 8 tests (NOTIF-6).
+- **QR intake**: validation of a foreign payload — quantity/macros/name/
+  barcode are clamped as in the manual form; 1e999 and giant names do not
+  reach the database (SHARE-1, hostile tests SHARE-5).
+- **receipts**: stop words by word boundaries — "Картофель" (potatoes),
+  "Пакетик чая" (a tea bag), "Cashews", "Cardamom" are no longer discarded
+  by service stems (SCAN-1); the categorizer understands EN receipts
+  (OCR).
+- **UI/l10n**: IndexedStack — the tabs keep their scroll/search/state
+  (UI-3); the search mode lives in the controller — no "stale filter"
+  (UI-4); the search dialog is cancelable (UI-7); the planner errors and
+  the measurement units go through the ARB — an EN user no longer sees
+  hardcoded Russian (ST-1/UI-9); the pushes follow the system locale
+  (ST-2).
 
-### Техническое
+### Technical
 
-- Правило №2: коммиты только от владельца репо — гард identity с
-  автопочинкой в scripts/check_remote.sh; авторы 5 коммитов 2026-10-28
-  механически исправлены на rvmxl (контент и даты сохранены, тег v0.6.0
-  перенесён с записью здесь — INFRA-5).
-- Правило №1 (check_remote.sh) — каноническая версия с обоими правилами.
-- ARCHITECTURE.md: правила инфраструктуры (INFRA-5, VER-1), генераторы
-  в репо. Схема БД v9: `products.currency` (ALTER, аддитивно).
+- Rule #2: commits only from the repo owner — an identity guard with
+  auto-repair in scripts/check_remote.sh; the authors of 5 commits from
+  2026-10-28 were mechanically corrected to rvmxl (the content and the
+  dates preserved, the v0.6.0 tag re-pointed with a record here —
+  INFRA-5).
+- Rule #1 (check_remote.sh) — the canonical version carrying both rules.
+- ARCHITECTURE.md: the infrastructure rules (INFRA-5, VER-1), the
+  generators in the repo. DB schema v9: `products.currency` (ALTER,
+  additive).
 
 ## [0.6.0] — 2026-10-28
 
-Волна 1 внешнего аудита (2026-10-28, 91 находка: 13 P2 — исправлены,
-включая смежные P3/P4 по касанию).
+Wave 1 of the external audit (2026-10-28, 91 findings: 13 P2 — fixed,
+including the adjacent P3/P4 items touched along the way).
 
-### Исправлено
+### Fixed
 
-- **Откат версии больше не сносит базу (DATA-1, P2)**: `openDatabase`
-  получил `onDowngrade` — при запуске старого APK схема остаётся новой
-  (миграции строго аддитивны), данные целы; раньше sqflite молча удалял
-  файл базы.
-- **Точные будильники без смещения на часовой пояс (NOTIF-1, P2)**:
-  UTC-фолбэк планировщика не вычитает `timeZoneOffset` из уже-локального
-  времени — раньше будильники приходили на |offset| часов раньше/позже
-  (10:00 МСК → 07:00). Конверсия вынесена в чистую функцию с тестом.
-- **Вечный спиннер цены (NET-6, P2)**: TypeError от кривого JSON
-  неофициальных API больше не уводит запрос в unhandled zone — кнопка
-  цены снимает загрузку и показывает «цена не подставилась». Парсеры
-  всех шести источников читают JSON через безопасные `jsonStr`/`jsonNum`
-  вместо `as`-кастов.
-- **Утечка http.Client ×7 (NET-1, P2)**: каждый ценовой сервис живёт на
-  одном переиспользуемом клиенте (пик утечки — 153 клиента за проход
-  индекса Mercadona).
-- **Debug-краш «Приготовил» (UI-2, P2)**: `Localizations.localeOf`
-  перенесён из `initState` в `didChangeDependencies` — зависимый lookup
-  до завершения initState давал FlutterError в debug-сборках.
-- **USE_EXACT_ALARM убран (ALARM-1, P2)**: политика Play резервирует
-  разрешение для приложений-будильников; достаточно
-  `SCHEDULE_EXACT_ALARM` с рантайм-фолбэком exact → inexact (уже был).
-- **Аллерген по умолчанию (AI-7, P3)**: повреждённый ключ аллергена в
-  профиле отбрасывается, а не превращается в аллергию на молоко
-  (внезапная потеря ~210 рецептов без объяснения).
+- **a version rollback no longer wrecks the database (DATA-1, P2)**:
+  `openDatabase` got `onDowngrade` — when an older APK starts, the schema
+  stays at the new version (the migrations are strictly additive) and the
+  data is intact; previously sqflite silently deleted the database file.
+- **exact alarms without a timezone shift (NOTIF-1, P2)**: the scheduler's
+  UTC fallback no longer subtracts `timeZoneOffset` from already-local
+  time — alarms used to arrive |offset| hours early/late (10:00 MSK →
+  07:00). The conversion is extracted into a pure function with a test.
+- **the eternal price spinner (NET-6, P2)**: a TypeError from the malformed
+  JSON of the unofficial APIs no longer sends the request into an unhandled
+  zone — the price button clears the loading state and shows "price not
+  filled in". The parsers of all six sources read the JSON through safe
+  `jsonStr`/`jsonNum` instead of `as` casts.
+- **the http.Client leak ×7 (NET-1, P2)**: every price service lives on a
+  single reused client (the peak of the leak — 153 clients per Mercadona
+  index pass).
+- **the "Cooked" debug crash (UI-2, P2)**: `Localizations.localeOf` moved
+  from `initState` to `didChangeDependencies` — a dependent lookup before
+  initState finished gave a FlutterError in debug builds.
+- **USE_EXACT_ALARM removed (ALARM-1, P2)**: the Play policy reserves the
+  permission for alarm-clock apps; `SCHEDULE_EXACT_ALARM` with a runtime
+  exact → inexact fallback (already present) is enough.
+- **the default allergen (AI-7, P3)**: a corrupted allergen key in the
+  profile is dropped instead of turning into a milk allergy (a sudden loss
+  of ~210 recipes without explanation).
 
-### Изменено
+### Changed
 
-- **Столы Певзнера 4/12/13/14 — щадящая калибровка (AI-1, P2)**: запреты
-  выверены по классике столов (свёкла отварная в №4, подсушенный хлеб и
-  умеренный перец в №13, нейтральное масло и кислые фрукты в №14, только
-  сильные возбудители в №12) — вырожденные пулы слотов (3/0/4/1 блюда)
-  устранены; пулы по (стол × слот) закреплены матрицей в тестах.
-- **Предупреждения о вырожденных слотах**: планер пишет в warnings
-  «в слоте … осталось N рецептов — меню будет повторяться», когда после
-  жёстких фильтров пул слота меньше семи блюд (недельная норма).
-- **База завтраков расширена (REC-1, P2)**: +13 рецептов (541 → 554) —
-  безмолочные/безъяичные/веганские каши на воде, тофу-скрэмбл, смузи и
-  печёные фрукты; при молоко+яйца теперь ≥ 5 завтраков вместо одного
-  (инвариант-тест закреплён).
-- **«Большая 14» ЕС — теперь честно 14 (LEG-2, P2)**: чип «моллюски»
-  разделён на «ракообразные» и «моллюски» (24 → 25 аллергенов); старые
-  профили с чипом `shellfish` мигрируют на оба новых консервативно;
-  деривация `shrimp`/`squid` из ключей ингредиентов работает на runtime.
-- **OCR чеков — честная маркировка (OCR-1, P2)**: ML Kit не поддерживает
-  кириллицу — экран чека и README прямо говорят «латиница, кириллические
-  позиции вводите вручную».
-- **Индекс цен Mercadona переехал в SQLite (SCAN-6, P2)**: схема БД v8,
-  таблица `mercadona_index`; SharedPreferences больше не раздувается на
-  ≈0,5 МБ XML (jank старта); старый prefs-индекс импортируется один раз
-  и удаляется.
-- **Версии синхронно (VER-1, P3)**: `kAppVersion` 0.6.0 = pubspec; UA
-  Open Food Facts собирается из константы, а не вечного «0.4».
-- **Права без противоречия GitHub ToS (LEG-1, P2)**: README «Права»
-  переформулирован (исходники открыты для изучения; форки/PR — по ToS
-  GitHub; APK — freeware; история Apache-окна зафиксирована) — запрет
-  «use/copy/distribute», неисполнимый для публичного репо, убран.
-- **NOTICE дополнен (NOTICE-1, P3)**: Wegmans, Mercadona, Aldi Süd
-  раскрыты наравне с остальными источниками; SECURITY.md — 0.6.0.
+- **the Pevzner therapeutic diet tables 4/12/13/14 — a gentle
+  recalibration (AI-1, P2)**: the bans are aligned with the classic tables
+  (boiled beetroot in No. 4, dried bread and moderate pepper in No. 13,
+  neutral oil and sour fruits in No. 14, only strong stimulants in No. 12)
+  — the degenerate slot pools (3/0/4/1 dishes) are gone; the (table × slot)
+  pools are pinned by a matrix in the tests.
+- **warnings about degenerate slots**: the planner writes to warnings "only
+  N recipes left in slot … — the menu will repeat" when, after the hard
+  filters, a slot's pool is smaller than seven dishes (a week's worth).
+- **the breakfast pool expanded (REC-1, P2)**: +13 recipes (541 → 554) —
+  dairy-free/egg-free/vegan water porridges, tofu scramble, smoothies and
+  baked fruit; with milk+eggs there are now ≥ 5 breakfasts instead of one
+  (an invariant test pinned).
+- **the EU's "Big 14" — now honestly 14 (LEG-2, P2)**: the "mollusks" chip
+  is split into "crustaceans" and "mollusks" (24 → 25 allergens); old
+  profiles with the `shellfish` chip migrate onto both new ones
+  conservatively; deriving `shrimp`/`squid` from the ingredient keys works
+  at runtime.
+- **receipt OCR — honest labeling (OCR-1, P2)**: ML Kit does not support
+  Cyrillic — the receipt screen and README now say outright "Latin script;
+  enter Cyrillic items manually".
+- **the Mercadona price index moved into SQLite (SCAN-6, P2)**: DB schema
+  v8, a `mercadona_index` table; SharedPreferences no longer bloats by
+  ≈0.5 MB of XML (startup jank); the old prefs index is imported once and
+  deleted.
+- **versions in sync (VER-1, P3)**: `kAppVersion` 0.6.0 = pubspec; the Open
+  Food Facts UA is built from the constant instead of the eternal "0.4".
+- **rights without contradicting the GitHub ToS (LEG-1, P2)**: the README
+  "Rights" section reworded (the sources are open for study; forks/PRs —
+  per the GitHub ToS; the APK — freeware; the Apache-window history is
+  recorded) — the "use/copy/distribute" ban, unenforceable for a public
+  repo, is removed.
+- **NOTICE extended (NOTICE-1, P3)**: Wegmans, Mercadona, Aldi Süd are
+  disclosed on par with the other sources; SECURITY.md — 0.6.0.
 
-### Техническое
+### Technical
 
-- Миграция v6 → v8 покрыта тестом (TEST-1): данные v0.5.8 переживают
-  обновление с сохранением продуктов и профиля.
-- Mercadona: персист индекса в SQLite с фейковой ffi-базой в тестах;
-  legacy-импорт из prefs закреплён тестом.
-- CI: шаг actionlint (страховка от синтаксических дефектов воркфлоу;
-  диагноз аудита INFRA-1 «branches: ain]» не подтвердился — git-объекты
-  и история запусков показывают корректный `branches: [main]` с первого
-  коммита).
-- 394 теста (386 + 8 новых: матрица стол×слот AI-1, инвариант REC-1, два предупреждения о вырожденных слотах, миграция v6→v8, legacy-импорт Mercadona, два теста UTC-fallback NOTIF-1), analyze без замечаний.
+- the v6 → v8 migration is covered by a test (TEST-1): v0.5.8 data survives
+  the upgrade with the products and the profile preserved.
+- Mercadona: index persistence to SQLite with a fake ffi database in the
+  tests; the legacy prefs import is pinned by a test.
+- CI: an actionlint step (insurance against workflow syntax defects; the
+  audit's INFRA-1 diagnosis "branches: ain]" did not hold up — git objects
+  and run history show a correct `branches: [main]` from the very first
+  commit).
+- 394 tests (386 + 8 new: the table×slot matrix AI-1, the REC-1 invariant,
+  two degenerate-slot warnings, the v6→v8 migration, the Mercadona legacy
+  import, two UTC-fallback tests NOTIF-1), analyze with no complaints.
 
 ## [0.5.10] — 2026-10-27
 
-### Изменено
+### Changed
 
-- **Релизные APK разделены по архитектурам** (`--split-per-abi`): вместо
-  одного универсального файла ~104 МБ теперь три — `arm64-v8a` (~39 МБ,
-  большинство телефонов), `armeabi-v7a` (~31 МБ, старые устройства),
-  `x86_64` (~42 МБ, эмуляторы и ПК). На телефон ставится только своя
-  архитектура, поэтому скачивание сокращается примерно втрое. В описании
-  релиза — подсказка, какой файл качать. Само приложение не изменилось:
-  код, возможности и ключ подписи те же.
+- **the release APKs are split per architecture** (`--split-per-abi`):
+  instead of one universal ~104 MB file there are now three — `arm64-v8a`
+  (~39 MB, most phones), `armeabi-v7a` (~31 MB, older devices), `x86_64`
+  (~42 MB, emulators and PCs). A phone installs only its own architecture,
+  so the download shrinks roughly threefold. The release description
+  includes a hint on which file to download. The app itself is unchanged:
+  the code, the capabilities and the signing key are the same.
 
-### Техническое
+### Technical
 
-- `release.yml`: сборка `flutter build apk --release --split-per-abi`,
-  проверка подписи по каждому из трёх APK, публикация всех трёх файлов
-  `SmartFridge-<версия>-<архитектура>.apk` в GitHub Release.
+- `release.yml`: the build `flutter build apk --release --split-per-abi`,
+  a signature check of each of the three APKs, publishing of all three
+  `SmartFridge-<version>-<abi>.apk` files to the GitHub Release.
 
 ## [0.5.9] — 2026-10-26
 
-### Добавлено
+### Added
 
-- **Лечебные диеты — столы по Певзнеру №1–15**: классическая система
-  нумерованных диетических столов добавлена в профиль питания отдельной
-  секцией (после аллергий). Каждый стол — номер, название, для каких
-  состояний назначается и что исключает; кнопка «что означают столы»
-  открывает полный справочник прямо на экране профиля.
-- **Жёсткий фильтр планера**: выбранные столы работают наравне с
-  аллергиями (безопасность, не скоринг) — рецепты с запрещёнными
-  продуктами исключаются целиком, а отчёт «почему исключено» получает
-  причину вида «стол №5: шампиньоны». Ограничения комбинируются:
-  рецепт обязан соответствовать каждому выбранному столу; столы 11
-  (усиленное питание) и 15 (общий) в базе рецептов запретов не имеют.
-- **Механика — по составу, без перегенерации базы**: запреты заданы
-  ключами ингредиентов канонического словаря и проверяются по составу
-  рецептов при генерации (паттерн аллергенов v0.5.4/v0.5.7). Списки
-  калиброваны по реальной базе (scripts/pevzner_coverage.py): у каждого
-  стола с запретами остаётся от 81 до 457 рецептов — недельному планеру
-  хватает; принцип консервативный (лучше исключить лишнее). Стол 4
-  реализован в щадящем варианте 4Б (свежие овощи-салаты исключены,
-  пассерованные лук и перец в горячих блюдах — допустимы).
-- **Схема БД v7**: колонка `user_profile.medical_diets` (JSON-массив
-  ключей table1…table15), накат с любой предыдущей версии; неизвестные
-  ключи из старых версий безопасно отбрасываются при чтении.
+- **therapeutic diets — the Pevzner tables No. 1–15**: the classic system
+  of numbered dietary tables added to the nutrition profile as a separate
+  section (after the allergies). Each table is a number, a name, the
+  conditions it is prescribed for and what it excludes; the "what the
+  tables mean" button opens the full reference right on the profile screen.
+- **a hard planner filter**: the selected tables work on par with the
+  allergies (safety, not scoring) — recipes with forbidden products are
+  excluded entirely, and the "why excluded" report gains a reason like
+  "table No. 5: champignons". The restrictions combine: a recipe must
+  satisfy every selected table; tables 11 (enhanced nutrition) and 15
+  (universal) carry no bans in the recipe database.
+- **the mechanics — by composition, without regenerating the database**:
+  the bans are given by the ingredient keys of the canonical dictionary and
+  are checked against the recipe composition at generation time (the
+  allergen pattern of v0.5.4/v0.5.7). The lists are calibrated against the
+  real database (scripts/pevzner_coverage.py): every table with bans keeps
+  between 81 and 457 recipes — enough for the weekly planner; the principle
+  is conservative (better to exclude a bit too much). Table 4 is implemented
+  in the gentler 4B variant (fresh vegetable salads are excluded; sautéed
+  onion and pepper in hot dishes are allowed).
+- **DB schema v7**: a `user_profile.medical_diets` column (a JSON array of
+  the table1…table15 keys), applied on top of any previous version;
+  unknown keys from older versions are safely dropped at read time.
 
-### Примечания
+### Notes
 
-- Стол назначает врач: в интерфейсе выбора есть предупреждение, что
-  описания справочные и не заменяют индивидуальные указания.
-- +19 тестов: каталог (полнота №1–15, ключи запретов существуют в базе,
-  размер пула каждого стола закреплён ожиданиями), поиск нарушений,
-  фильтр планера (включая построение недельного плана на столе 4),
-  round-trip профиля и отбрасывание мусорных ключей. Всего 386.
+- the table is prescribed by a doctor: the selection UI carries a warning
+  that the descriptions are reference material and do not replace
+  individual medical guidance.
+- +19 tests: the catalog (the completeness of No. 1–15, the ban keys exist
+  in the database, the pool size of each table pinned by expectations), the
+  violation search, the planner filter (including building a weekly plan on
+  table 4), the profile round-trip and the dropping of garbage keys.
+  386 in total.
 
 ## [0.5.8] — 2026-10-26
 
-### Добавлено
+### Added
 
-- **Источники цен — Mercadona / Aldi Süd / Wegmans (эксперимент)**:
-  список стран расширен с 3 до 6; все новые источники встроены в общий
-  контракт v0.5.6 (`PriceHit`, `pickBestPriceHit`, честные фолбэки) —
-  в настройках выбирается один, форма продукта и карточка работают
-  с ним одинаково.
-  * **Mercadona (Испания)** — открытый каталог tienda.mercadona.es без
-    ключей. Поискового эндпоинта у каталога нет, поэтому индекс товаров
-    (26 верхних → 152 категории 1-го уровня) собирается один раз прямо
-    с устройства (~20–40 с), кэшируется в памяти и SharedPreferences
-    и дальше отвечает мгновенно; раз в 3 дня обновляется в фоне.
-    Цены складские (без выбора магазина), поиск по названию.
-  * **Aldi Süd (Германия)** — публичный поиск api.aldi-sued.de
-    (`/v3/product-search`): цены полки всей сети, без выбора магазина,
-    без ключей. Akamai блокирует VPN и датацентровые IP — при блоке
-    цена просто не подставляется (паттерн Пятёрочки). Кастомный
-    User-Agent не отправляется: API отклоняет переопределённый UA.
-  * **Wegmans (США)** — официальный открытый API
-    (developer.wegmans.io): пользователь сам бесплатно получает
-    subscription-key и вставляет его в настройках (хранится только на
-    устройстве), выбирает магазин из списка (~110 магазинов на
-    северо-востоке США), цены — конкретного магазина. Поиск двухшаговый:
-    /products/search → цены первых 4 sku.
-- Исправлено расхождение версии в «О приложении» (constants.dart
-  отставал от pubspec с v0.5.7).
+- **price sources — Mercadona / Aldi Süd / Wegmans (experimental)**: the
+  country list grows from 3 to 6; all the new sources are built into the
+  common v0.5.6 contract (`PriceHit`, `pickBestPriceHit`, honest fallbacks)
+  — one is selected in settings, and the product form and the card work
+  with it identically.
+  * **Mercadona (Spain)** — the open tienda.mercadona.es catalog, no keys.
+    The catalog has no search endpoint, so the product index (26 top-level
+    → 152 first-level categories) is built once right on the device
+    (~20–40 s), cached in memory and SharedPreferences, and then answers
+    instantly; it refreshes in the background every 3 days. The prices are
+    warehouse prices (no store picking), the search is by name.
+  * **Aldi Süd (Germany)** — the public api.aldi-sued.de search
+    (`/v3/product-search`): shelf prices of the whole chain, no store
+    picking, no keys. Akamai blocks VPN and datacenter IPs — on a block the
+    price simply is not filled in (the Pyaterochka pattern). No custom
+    User-Agent is sent: the API rejects an overridden UA.
+  * **Wegmans (USA)** — the official open API (developer.wegmans.io): the
+    user obtains a subscription key for free and pastes it into settings
+    (stored only on the device), picks a store from a list (~110 stores in
+    the US Northeast), the prices are for that concrete store. The search
+    is two-step: /products/search → the prices of the first 4 sku.
+- fixed the version mismatch in "About" (constants.dart had lagged behind
+  pubspec since v0.5.7).
 
-### Техническое
+### Technical
 
-- `lib/scan/mercadona_lookup.dart`: парсер категории (рекурсивный обход
-  `categories`/`products`, `price_instructions.unit_price` — цена за
-  упаковку, `previous_unit_price` — до скидки), компактное
-  кодирование индекса (~7 000 товаров в SharedPreferences), сборка
-  с паузой 100 мс между категориями, single-flight гарантия одной
-  сборки, TTL 3 дня с фоновым обновлением (поиск отвечает по старому
-  индексу, не дожидаясь сети).
-- `lib/scan/aldi_lookup.dart`: парсер JSON-API (цены целыми евроцентами:
-  `amountRelevant` приоритетнее `amount`; `wasPriceDisplay` «2,49 €» —
-  немецкий формат в oldPrice; `notForSale` ≠ «нет на полке»,
-  `discontinued` — пропуск), допустимые лимиты страницы {12,16,24,30,
-  32,48,60}, конверт ошибок `{"errors":[]}` с HTTP 200 трактуется как
-  «недоступен», а не «пусто».
-- `lib/scan/wegmans_lookup.dart`: api-version=2018-10-18 и
-  subscription-key query-параметром (официальная коллекция Wegmans.io);
-  парсеры stores/search/prices устойчивы к разнобою схем
-  (store/storeNumber, адрес объектом или строкой); цена отдельного sku,
-  не полученная, не валидит весь поиск (кроме 401/403 → auth).
-- Схема БД не менялась: значения `price_source` расширены
-  (`mercadona` / `aldi` / `wegmans`). +28 тестов (всего 366): парсеры
-  на фикстурах (Mercadona — реальный ответ каталога, Aldi — схема
-  из открытых исходников aldiscount, Wegmans — по официальной
-  документации), сборка индекса и персист, URL/заголовки/параметры
-  (включая отсутствие User-Agent у Aldi), auth/blocked/network.
-
+- `lib/scan/mercadona_lookup.dart`: a category parser (a recursive walk of
+  `categories`/`products`, `price_instructions.unit_price` — the price per
+  package, `previous_unit_price` — before the discount), a compact index
+  encoding (~7,000 products in SharedPreferences), a build with a 100 ms
+  pause between categories, single-flight guaranteeing a single build, a
+  3-day TTL with a background refresh (the search answers from the old
+  index without waiting for the network).
+- `lib/scan/aldi_lookup.dart`: a JSON API parser (prices in whole euro
+  cents: `amountRelevant` takes priority over `amount`; `wasPriceDisplay`
+  "2,49 €" — the German format into oldPrice; `notForSale` ≠ "not on the
+  shelf", `discontinued` — skip), the allowed page limits
+  {12,16,24,30,32,48,60}, an error envelope `{"errors":[]}` with HTTP 200
+  is treated as "unavailable", not "empty".
+- `lib/scan/wegmans_lookup.dart`: api-version=2018-10-18 and the
+  subscription key as a query parameter (the official Wegmans.io
+  collection); the stores/search/prices parsers tolerate schema drift
+  (store/storeNumber, the address as an object or a string); a single
+  sku price that fails to load does not invalidate the whole search
+  (except 401/403 → auth).
+- the DB schema did not change: the `price_source` values are extended
+  (`mercadona` / `aldi` / `wegmans`). +28 tests (366 in total): parsers on
+  fixtures (Mercadona — a real catalog response, Aldi — a schema from the
+  open-source aldiscount, Wegmans — per the official documentation), the
+  index build and persistence, the URLs/headers/params (including Aldi's
+  missing User-Agent), auth/blocked/network.
 ## [0.5.7] — 2026-10-26
 
-### Добавлено
+### Added
 
-- **Расширенный список аллергенов: 14 → 24** в профиле питания
-  (онбординг и «Настройки»). Сверх «большой 14» ЕС добавлены частые
-  аллергены по клиническим наблюдениям (NAOS и др.):
-  * высокая степень: мёд и продукты пчеловодства; шоколад, какао,
-    кофе; красные и оранжевые плоды (цитрусовые, клубника, малина,
-    вишня, томаты, морковь, свёкла, тыква); грибы; пряности
-    (чеснок, корица, перец); куриное мясо и другая птица (вкл.
-    индейку); говядина;
-  * умеренная степень: свинина; персики, абрикосы, виноград (изюм);
-    рис, гречка, кукуруза; перец, картофель, горох.
-  Гипоаллергенные продукты («низкая степень» классификации — зелёные
-  яблоки, кабачки, баранина и т.п.) не включены: это безопасная часть
-  списка, ограничивать их не нужно.
-- Исключение блюд работает **по составу рецептов без перегенерации
-  базы**: деривация по ключам ингредиентов ставит новые метки прямо
-  при загрузке (мёд — 52 рецепта, пряности — 416, птица — 125,
-  картофель/перец/горох — 154, рис/гречка/кукуруза — 111, красные и
-  оранжевые плоды — 199, говядина — 47, свинина — 20, шоколад — 9,
-  грибы — 10).
-- Попутно закрыты дыры маркировки: овсяные хлопья получили метку
-  глютена (рожь, ячмень и пшеничные крупы — манка, булгур, кускус —
-  были помечены генератором, а овсянка нет), соевый соус и тофу —
-  метку сои.
-- Тесты: инвариант «ингредиент-аллерген обязан давать метку» расширен
-  новыми ключами; новый тест проверки покрытия базы каждым новым
-  аллергеном.
+- **an extended allergen list: 14 → 24** in the nutrition profile
+  (onboarding and "Settings"). Beyond the EU's "Big 14", frequent allergens
+  are added per clinical observations (NAOS and others):
+  * a high degree: honey and bee products; chocolate, cocoa, coffee; red
+    and orange produce (citrus, strawberry, raspberry, cherry, tomatoes,
+    carrots, beetroot, pumpkin); mushrooms; spices (garlic, cinnamon,
+    pepper); chicken meat and other poultry (incl. turkey); beef;
+  * a moderate degree: pork; peaches, apricots, grapes (raisins); rice,
+    buckwheat, corn; pepper, potato, peas.
+  The hypoallergenic foods (the "low degree" of the classification — green
+  apples, zucchini, lamb, etc.) are not included: they are the safe part
+  of the list and need no restricting.
+- dish exclusion works **by recipe composition, without regenerating the
+  database**: derivation over the ingredient keys sets the new marks right
+  at load time (honey — 52 recipes, spices — 416, poultry — 125,
+  potato/pepper/peas — 154, rice/buckwheat/corn — 111, red and orange
+  produce — 199, beef — 47, pork — 20, chocolate — 9, mushrooms — 10).
+- labeling holes closed along the way: oat flakes got the gluten mark
+  (rye, barley and the wheat groats — semolina, bulgur, couscous — had
+  been marked by the generator, but oats had not); soy sauce and tofu got
+  the soy mark.
+- tests: the "an allergen ingredient must set the mark" invariant extended
+  with the new keys; a new test checks the database coverage of each new
+  allergen.
 
-### Изменено
+### Changed
 
-- Причина исключения блюда в диагностике планера называет новую
-  группу («аллергия: красные и оранжевые плоды»).
-- Локализация: 11 новых подписей аллергенов (RU/EN).
+- the dish-exclusion reason in the planner diagnostics names the new group
+  ("allergy: red and orange produce").
+- localization: 11 new allergen labels (RU/EN).
 
 ## [0.5.6] — 2026-10-26
 
-### Добавлено
+### Added
 
-- **Источники цен — Пятёрочка / Kroger / Open Prices (эксперимент)**.
-  Фича v0.5.5 стала мультистрановой: в настройках выбирается один
-  источник, форма продукта и карточка холодильника работают с ним
-  одинаково (общий контракт `PriceHit`, единый подбор совпадения).
-  * **Пятёрочка (Россия)** — как в 0.5.5: поиск по названию, SAP-код
-    магазина, без ключей; WAF-блокировка (VPN) → фолбэк.
-  * **Kroger (США)** — официальный Public API
-    (developer.kroger.com): пользователь сам создаёт бесплатное
-    приложение и вставляет Client ID/Client Secret (ключи хранятся
-    только на устройстве), ZIP-код → выбор магазина из списка
-    Locations API, цены конкретного магазина (акции: promo → текущая
-    цена, regular → «старая»). Лимит ключа — 10 000 запросов/день
-    (на пользователя, не на всех сразу).
-  * **Open Prices (весь мир)** — открытая база цен проекта Open Food
-    Facts: без ключей и регистрации, запрос по отсканированному
-    штрихкоду, самая свежая запись (для акционных — «старая» цена).
-    Покрытие краудсорсное и неравномерное.
-- Валюта подстановки: символ у поля цены переключается на источник
-  (₽ / $ / € / …), ручной ввод — как раньше, всегда доступен.
-- Честные фолбэки сохранены: нет сети / блокировка / пустая выдача /
-  не настроен источник / нет штрихкода (для Open Prices) — цена просто
-  не подставляется, с отдельным статусом под полем.
+- **price sources — Pyaterochka / Kroger / Open Prices (experimental)**.
+  The v0.5.5 feature went multi-country: one source is selected in
+  settings, and the product form and the fridge card work with it
+  identically (the common `PriceHit` contract, a single match picker).
+  * **Pyaterochka (Russia)** — as in 0.5.5: search by name, a store SAP
+    code, no keys; WAF blocking (VPN) → fallback.
+  * **Kroger (USA)** — the official Public API (developer.kroger.com): the
+    user creates a free application and pastes Client ID/Client Secret
+    (the keys are stored only on the device), a ZIP code → store picking
+    from the Locations API list, the prices of that concrete store
+    (promos: promo → the current price, regular → the "old" one). The key
+    limit is 10,000 requests/day (per user, not shared).
+  * **Open Prices (worldwide)** — the open price database of the Open Food
+    Facts project: no keys or registration, a query by the scanned
+    barcode, the freshest record (for promos — the "old" price). Coverage
+    is crowdsourced and uneven.
+- the substitution currency: the symbol next to the price field switches
+  to the source (₽ / $ / € / …); manual entry — as before, always
+  available.
+- honest fallbacks kept: no network / a block / empty results / no source
+  configured / no barcode (for Open Prices) — the price simply is not
+  filled in, with a separate status under the field.
 
-### Техническое
+### Technical
 
-- Общий контракт источников: `lib/scan/price_source.dart` (`PriceHit`,
-  `PriceFailReason` — blocked/network/auth, `pickBestPriceHit` —
-  матчинг с названиями переехал сюда); `PyaterochkaService` переведён
-  на него, добавлены `KrogerService` (client_credentials с кэшем
-  токена в памяти, locations + products) и `OpenPricesService`
-  (штрихкод → последние цены). Схема БД не менялась: значения
-  `price_source` расширены (`pyaterochka` / `kroger` / `open_prices` /
-  `manual`).
-- Настройки: мастер-выключатель (тот же pref-ключ, что в 0.5.5) +
-  источник + конфигурация выбранного источника; для Kroger — диалог
-  выбора магазина по ZIP. +20 тестов (всего 337): парсеры на фикстурах
-  (Kroger — по официальной документации, Open Prices — реальная выдача
-  по штрихкоду Coca-Cola), кэш токена, 401/403, HTML-заглушки,
-  URL и заголовки запросов.
+- the common sources contract: `lib/scan/price_source.dart` (`PriceHit`,
+  `PriceFailReason` — blocked/network/auth, `pickBestPriceHit` — the
+  matching against names moved here); `PyaterochkaService` moved onto it,
+  `KrogerService` added (client_credentials with an in-memory token cache,
+  locations + products) and `OpenPricesService` (barcode → the latest
+  prices). The DB schema did not change: the `price_source` values are
+  extended (`pyaterochka` / `kroger` / `open_prices` / `manual`).
+- settings: a master switch (the same pref key as in 0.5.5) + the source +
+  the selected source's configuration; for Kroger — a store-picking dialog
+  by ZIP. +20 tests (337 in total): parsers on fixtures (Kroger — per the
+  official documentation, Open Prices — a real response for the Coca-Cola
+  barcode), the token cache, 401/403, HTML stubs, the request URLs and
+  headers.
 
 ## [0.5.5] — 2026-10-26
 
-### Добавлено
+### Added
 
-- **Цены Пятёрочки (эксперимент)** — второй источник данных после Open
-  Food Facts. Включается в настройках: переключатель + SAP-код магазина
-  (4 символа, например `35XY`). При добавлении продукта цена подставляется
-  автоматически: поиск по названию прямо с устройства (запрос к каталогу
-  5ka.ru идёт с IP пользователя — WAF Пятёрочки пускает только «домашние»
-  IP, серверные мосты невозможны в принципе). Под формой показывается,
-  какой товар совпал; цена также видна в карточке холодильника. Ручной
-  ввод цены доступен всегда, фича выключена по умолчанию.
-- Честный фолбэк: при блокировке (включён VPN — Пятёрочка блокирует и
-  VPN-IP), отсутствии сети или пустой выдаче цена просто не подставляется,
-  всё остальное работает как раньше. Источник цены сохраняется в базу
-  (`pyaterochka` / `manual`) вместе с моментом обновления.
+- **Pyaterochka prices (experimental)** — the second data source after Open
+  Food Facts. Enabled in settings: a toggle + a store SAP code (4
+  characters, e.g. `35XY`). When a product is added, the price is filled in
+  automatically: the search by name goes straight from the device (the
+  request to the 5ka.ru catalog goes out from the user's IP — the
+  Pyaterochka WAF only lets "home" IPs through; server-side bridges are
+  impossible in principle). Below the form, the matched product is shown;
+  the price is also visible on the fridge card. Manual price entry is
+  always available; the feature is off by default.
+- an honest fallback: on a block (a VPN on — Pyaterochka blocks VPN IPs
+  too), no network, or empty results, the price simply is not filled in;
+  everything else works as before. The price source is saved to the
+  database (`pyaterochka` / `manual`) together with the update moment.
 
-### Техническое
+### Technical
 
-- Миграция БД v5 → v6: колонки `products.price`, `price_updated_at`,
-  `price_source` (только добавление, данные не трогаются).
-- Новый сервис `PyaterochkaService` (`lib/scan/pyaterochka_lookup.dart`):
-  заголовки веб-фронта (`x-device-id` — анонимный uuid, генерируется
-  локально; `x-app-version`; `x-platform`; `x-tenant-id`), детекция
-  HTML-заглушки WAF и не-200 как «недоступно», парсер выдачи и
-  детерминированный подбор совпадения по токенам названия
-  (популярнее — выше). Тесты парсятся реальный ответ каталога
-  (fixture с телефона, Task 14): +14 тестов (всего 317).
+- the DB migration v5 → v6: the `products.price`, `price_updated_at`,
+  `price_source` columns (additions only, the data untouched).
+- the new `PyaterochkaService` (`lib/scan/pyaterochka_lookup.dart`): the
+  web-front headers (`x-device-id` — an anonymous uuid generated locally;
+  `x-app-version`; `x-platform`; `x-tenant-id`), detection of the WAF HTML
+  stub and of non-200 as "unavailable", a response parser, and a
+  deterministic token-based name match (more popular — ranked higher). The
+  tests parse a real catalog response (a fixture captured from a phone,
+  Task 14): +14 tests (317 in total).
 
 ## [0.5.4] — 2026-10-25
 
-### Добавлено
+### Added
 
-- **Аллергии и непереносимости доведены до «большой 14» ЕС**: к молоку,
-  яйцам, рыбе, моллюскам, орехам, арахису, сое, глютену и кунжуту добавлены
-  сельдерей, горчица, сульфиты (уксус/вино в составе) и люпин. Новые
-  аллергены выводятся прямо из состава рецептов — перегенерация базы не
-  понадобилась.
-- **«Нелюбимые продукты»** — новый шаг онбординга «Что вы не любите?» и
-  полноценная секция в настройках профиля. Логика порога по доле в блюде:
-  продукт, занимающий 10% массы и больше, делает блюдо «не таким» — оно
-  исключается из плана; если продукт лишь приправа (лук в поджарке, чеснок
-  в соусе) — блюдо остаётся, но честно помечается «содержит: лук». Режим
-  «исключать всегда» — для продуктов, которые не переносятся вовсе.
-- 36 пресетов (лук, грибы, брокколи, рыба, печень, творог, горчица…),
-  группы («вся рыба», «цитрусовые») и произвольные названия — они
-  сопоставляются с составом рецептов по нормализованному стему («зелень»
-  найдёт и «зелень», и «зелень укропа», но «рис» не поймает «рисовый
-  уксус»).
-- Причины «почему исключено» дополнены нелюбимыми продуктами.
+- **allergies and intolerances brought up to the EU's "Big 14"**: celery,
+  mustard, sulfites (vinegar/wine in the composition) and lupin added to
+  milk, eggs, fish, mollusks, nuts, peanut, soy, gluten and sesame. The new
+  allergens are derived straight from the recipe composition — no database
+  regeneration was needed.
+- **"disliked foods"** — a new onboarding step, "What do you dislike?", and
+  a full section in the profile settings. The threshold logic by share of
+  the dish: a product making up 10% of the mass or more makes the dish "not
+  this one" — it is excluded from the plan; if the product is merely a
+  seasoning (onion in a sauté, garlic in a sauce), the dish stays but is
+  honestly marked "contains: onion". An "always exclude" mode — for
+  products that are not tolerated at all.
+- 36 presets (onion, mushrooms, broccoli, fish, liver, cottage cheese,
+  mustard…), groups ("all fish", "citrus") and arbitrary names — they are
+  matched against the recipe composition by normalized stem ("зелень"
+  (greens) matches both "зелень" and "зелень укропа" (dill greens), but
+  "рис" (rice) will not catch "рисовый уксус" (rice vinegar)).
+- the "why excluded" reasons are extended with disliked foods.
 
-### Техническое
+### Technical
 
-- Миграция БД v4 → v5: колонки `user_profile.dislikes` и
-  `planned_meals.minor_dislikes` (пометки сохраняются вместе со снимком
-  плана). 16 новых юнит-тестов (всего 303).
+- the DB migration v4 → v5: the `user_profile.dislikes` and
+  `planned_meals.minor_dislikes` columns (the marks are saved together with
+  the plan snapshot). 16 new unit tests (303 in total).
 
 ## [0.5.3] — 2026-10-25
 
-### Исправлено
+### Fixed
 
-- **Продукт не добавлялся по кнопке «Сохранить»** — баг существовал с самого
-  Шага 3: форма возвращала заполненный продукт, но вызывающий код терял его
-  (хелпер формы был объявлен как `Future<void>` и не отдавал результат).
-  Затрагивало все пути ввода: ручное добавление, добавление после сканирования
-  штрих-кода (с автопоиском по Open Food Facts и без), правку карточки по тапу
-  и правку из диалога «дубликат». Продукты до сих пор попадали в холодильник
-  только через OCR-чек и QR-передачу — у них сохранение своё.
-- Теперь все пути сохраняют продукт в базу, а результат виден снекбаром:
-  «Добавлено в холодильник», «Изменения сохранены», предупреждение о занятом
-  штрих-коде или ошибке сохранения.
+- **a product was not added by the "Save" button** — the bug existed since
+  Step 3 itself: the form returned the filled product, but the calling code
+  lost it (the form helper was declared as `Future<void>` and did not hand
+  back a result). It affected every input path: manual adding, adding after
+  a barcode scan (with and without an Open Food Facts lookup), editing the
+  card by tap and editing from the "duplicate" dialog. Until now, products
+  reached the fridge only via the OCR receipt and the QR transfer — those
+  have their own saving.
+- now every path saves the product to the database, and the result is
+  visible via a snackbar: "Added to the fridge", "Changes saved", a warning
+  about a taken barcode or a saving error.
 
 ## [0.5.2] — 2026-10-25
 
-### Исправлено
+### Fixed
 
-- **Стабильная подпись APK — обновления снова ставятся поверх**. Обнаружено,
-  что секрет `KEYSTORE_BASE64` в GitHub Actions был пуст: Gradle молча
-  подписывал каждый релиз случайным debug-ключом раннера, поэтому Android
-  отказывался обновлять приложение («app with a conflicting signature»).
-  Теперь релизы подписываются постоянным ключом (валиден до 2054 года);
-  в CI добавлены проверки: fail fast без ключа и сверка отпечатка сертификата собранного APK с ключом — сборка без ключа невозможна.
+- **a stable APK signature — updates install over the old build again**.
+  It turned out the `KEYSTORE_BASE64` secret in GitHub Actions was empty:
+  Gradle silently signed every release with a random debug key of the
+  runner, so Android refused to update the app ("app with a conflicting
+  signature"). The releases are now signed with a permanent key (valid
+  until 2054); CI gained checks: fail fast without the key and a comparison
+  of the built APK's certificate fingerprint against the key — a keyless
+  build is impossible.
 
-### Важно при переходе
+### Important when upgrading
 
-- Одноразово: **удалите старое приложение** и установите 0.5.2 заново —
-  старая установка подписана потерянным случайным ключом, поверх неё
-  встать не может ни одна сборка. Список продуктов при удалении стирается.
-  Все будущие обновления (0.5.3 и далее) будут устанавливаться поверх без
-  удаления.
+- one time only: **uninstall the old app** and install 0.5.2 fresh — the
+  old installation is signed with the lost random key, and no build can go
+  on top of it. The product list is erased on uninstall. All future updates
+  (0.5.3 onward) will install over the top without uninstalling.
 
 ## [0.5.1] — 2026-10-25
 
-### Добавлено
+### Added
 
-- **Списание продуктов после «Приготовил»** (логика «съеденного»):
-  в карточке рецепта появилась кнопка «Приготовил — вычесть из
-  холодильника». Приложение само предлагает, что списать: ингредиенты
-  матчатся по тем же ключам, что и в планере; первым списывается
-  скоропортящееся (FIFO по сроку); весовые позиции — точными граммами
-  (г/кг/мл/л, 1 мл ≈ 1 г), счётные — одной штукой по умолчанию.
-  Каждый пункт с галочкой и (для штучных) степпером — автоматический
-  режим по умолчанию, ручной контроль рядом: сняли галочку — позиция
-  не тронется. Обнулившаяся позиция уходит в «съедено» (история
-  сохраняется). «Готовить» ничего не списывает — еда ещё не потрачена;
-  ручной свайп в холодильнике работает как раньше. Если один продукт
-  закрывает несколько ингредиентов, списания показываются одной
-  строкой, а остаток считает движок, а не вычитание из исходной
-  массы. Кладовые (соль, специи) не списываются.
-- **Выбор «что передать» в QR-обмене**: перед показом кода — список
-  «Все несъеденные» (по умолчанию, как и было), «Скоропортящиеся
-  (≤3 дней)» и «Выбрать вручную» — экран с чекбоксами, «выбрать все /
-  снять все», счётчик и кнопка «Передать: N». Семье удобно передать
-  всё, кроме уже съеденного, или только то, что вот-вот испортится.
-- На экране QR теперь показывается число передаваемых продуктов.
+- **product deduction after "Cooked"** (the "eaten" logic): the recipe card
+  gained a "Cooked — subtract from the fridge" button. The app itself
+  proposes what to deduct: the ingredients are matched by the same keys as
+  in the planner; the most perishable is deducted first (FIFO by expiry);
+  weight items — in exact grams (g/kg/ml/l, 1 ml ≈ 1 g), countable items —
+  one piece by default. Every line has a checkbox and (for countables) a
+  stepper — automatic mode by default, manual control right next to it:
+  untick a line and the item stays untouched. An item emptied to zero moves
+  to "eaten" (the history is kept). "Cook" deducts nothing — the food has
+  not been spent yet; the manual swipe in the fridge works as before. If
+  one product covers several ingredients, the deductions are shown as a
+  single line, and the remainder is computed by the engine, not by
+  subtracting from the original mass. Pantry items (salt, spices) are not
+  deducted.
+- **a "what to send" picker in the QR exchange**: before showing the code —
+  a list with "All uneaten" (the default, as it was), "Perishables (≤3
+  days)" and "Select manually" — a screen with checkboxes, "select all /
+  clear all", a counter and a "Send: N" button. For a family it is
+  convenient to send everything except what is already eaten, or only what
+  is about to spoil.
+- the QR screen now shows the number of products being sent.
 
-### Изменено
+### Changed
 
-- Тесты: 287 (+16: движок списания 13 — точные граммы, FIFO, штуки,
-  накопление спроса, кладовые мимо, интеграция с 60 реальными
-  рецептами; контроллер 3 — частичное/полное списание, пропуск
-  несуществующих id).
+- tests: 287 (+16: the deduction engine 13 — exact grams, FIFO, pieces,
+  demand accumulation, pantry exempt, an integration over 60 real recipes;
+  the controller 3 — partial/full deduction, skipping nonexistent ids).
 
 ## [0.5.0] — 2026-10-25
 
-### Добавлено
+### Added
 
-- **Учёт граммов в подборе рецептов**: раньше «50 г риса» закрывали
-  «рис для плова», даже если риса явно мало. Теперь масса позиции в
-  холодильнике (г/кг/мл/л; 1 мл ≈ 1 г) сравнивается с потребностью
-  рецепта: ингредиент закрыт только если продукта хватает. Штуки и
-  упаковки считаются достаточными — вес штуки без таблицы соответствий
-  определить нельзя. Несколько позиций одного ключа суммируются, срок
-  берётся самый близкий.
-- **Список покупок с оценкой «докупить ≈N г»**: потребность по ключу
-  суммируется по всем выбранным рецептам недели, из неё вычитается то,
-  что есть в холодильнике. Для счётных позиций граммовая оценка не
-  выдаётся (честно).
-- **Несколько диет одновременно** (схема БД v4): профиль хранит список
-  («халяль + веган», «кошер + без говядины» и т.п.), ограничения
-  объединяются — рецепт обязан удовлетворять каждой выбранной диете.
-  Выбор в онбординге и настройках переключён на мультичипы; старая
-  единичная диета переносится в список при миграции.
-- **Подсказки «почему рецепты не в меню»**: в плане появилась свёрнутая
-  карточка с диагностикой жёстких фильтров — причина → количество
-  исключённых рецептов + до трёх примеров («халяль: свинина — 20»,
-  «кошер: мясо с молочным — 37», «аллергия: молоко», «готовка дольше
-  N мин»). Отчёт сохраняется вместе с планом.
-- **QR-обмен продуктами между телефонами** (идея друга проекта): без
-  сервера, аккаунтов и интернета. Один телефон показывает серию
-  QR-кодов со всеми активными продуктами (автопрокрутка), второй —
-  сканирует непрерывно с прогрессом; дубликаты страниц и повторные
-  коды безвредны, порядок не важен. Формат страниц — как в
-  AmneziaVPN (qrCodeUtils.cpp): чанки по 850 байт, заголовок
-  `int16be 1984 ‖ uint8 всего ‖ uint8 № ‖ uint32be длина`, base64url —
-  до 255 страниц ≈ 216 КБ ≈ 3000 продуктов. Передаются название,
-  категория, срок, количество, единица, штрих-код и КБЖУ; дубликаты
-  штрих-кодов уже имеющихся продуктов пропускаются с честным итогом
-  «добавлено N, пропущено дублей M». Диеты у каждого свои — передаются
-  только продукты.
+- **grams are accounted for in recipe picking**: previously "50 g of rice"
+  was covered by "rice for pilaf" even when there was clearly too little
+  rice. Now the item's mass in the fridge (g/kg/ml/l; 1 ml ≈ 1 g) is
+  compared against the recipe's demand: an ingredient is covered only if
+  there is enough of the product. Pieces and packages are always considered
+  sufficient — a piece's weight cannot be determined without a conversion
+  table. Several items of one key are summed, and the nearest expiry is
+  taken.
+- **a shopping list with a "buy ≈N g more" estimate**: the demand per key
+  is summed over all the week's selected recipes, minus what the fridge
+  already has. For countable items, no gram estimate is given (honestly).
+- **several diets at once** (DB schema v4): the profile stores a list
+  ("halal + vegan", "kosher + no beef", etc.), the restrictions combine — a
+  recipe must satisfy every selected diet. The picker in onboarding and
+  settings is switched to multichips; the old single diet migrates into the
+  list.
+- **"why recipes are not in the menu" hints**: the plan gains a collapsed
+  card with the hard-filter diagnostics — reason → the number of excluded
+  recipes + up to three examples ("halal: pork — 20", "kosher: meat with
+  dairy — 37", "allergy: milk", "cooking longer than N min"). The report is
+  saved together with the plan.
+- **a QR exchange of products between phones** (a friend of the project's
+  idea): no server, no accounts, no internet. One phone shows a series of
+  QR codes with all the active products (auto-scroll), the other scans
+  continuously with a progress indicator; duplicate pages and repeated
+  codes are harmless, the order does not matter. The page format is like
+  AmneziaVPN's (qrCodeUtils.cpp): chunks of 850 bytes, a header
+  `int16be 1984 ‖ uint8 total ‖ uint8 no. ‖ uint32be length`, base64url —
+  up to 255 pages ≈ 216 KB ≈ 3000 products. Sent: the name, the category,
+  the expiry, the quantity, the unit, the barcode and the calories/macros;
+  duplicates of barcodes already present are skipped with an honest total
+  "added N, skipped M duplicates". The diets are each user's own — only
+  the products are sent.
 
-### Исправлено
+### Fixed
 
-- Граница чанка QR может проходить посреди многобайтового UTF-8
-  символа: страницы хранятся байтами, декодирование — один раз на
-  собранном payload (ловилось тестом «страницы в перемешанном порядке»).
+- a QR chunk boundary can fall in the middle of a multi-byte UTF-8
+  character: the pages are stored as bytes, and the decoding happens once
+  on the assembled payload (caught by the "pages in shuffled order" test).
 
-### Изменено
+### Changed
 
-- Схема БД v3 → v4 (только добавление колонок; данные не трогаются).
-- RuleBasedPlanner: правила диет вынесены в dietExclusionReason /
-  allergenExclusionReason — фильтр и диагностика из одного источника.
-- Тесты: 271 (+28: кодек QR 11, граммы 9, мульти-диеты 2, диагностика
-  5, миграция v3→v4 + roundtrip DAO).
+- DB schema v3 → v4 (columns added only; the data untouched).
+- RuleBasedPlanner: the diet rules extracted into dietExclusionReason /
+  allergenExclusionReason — the filter and the diagnostics share one
+  source.
+- tests: 271 (+28: the QR codec 11, grams 9, multi-diets 2, diagnostics 5,
+  the v3→v4 migration + a DAO roundtrip).
 
 ## [0.4.3] — 2026-10-25
 
-### Добавлено (религиозные диеты)
+### Added (religious diets)
 
-- **Три религиозные диеты в онбординге и настройках профиля** (RU/EN):
-  - **Халяль (мусульманская)** — исключает свинину (и производные:
-    бекон, сало, ветчина, салями, желатин) и алкоголь; все морепродукты
-    разрешены. Исключено 20 из 541 рецепта.
-  - **Кошер (еврейская)** — исключает свинину, алкоголь, морепродукты
-    без плавников и чешуи (креветки, кальмары, крабы...) и смешение
-    мяса с молочным в одном блюде (40 рецептов, включая бефстроганов
-    со сметаной и жаркое на сливочном масле); рыба — «парве», рыбные
-    блюда с молочным остаются (26 рецептов). Исключено 89 из 541.
-  - **Без говядины (индуизм)** — исключает говядину и телятину,
-    включая говяжий фарш; свинина и птица не трогаются. Исключено
-    47 из 541.
-- Фильтр религиозных диет — жёсткий, как у аллергий: рецепт с
-  запрещённым продуктом не выбирается никогда, а не понижается в
-  скоринге.
-- Новые флаги рецептов `has_pork` / `has_alcohol` / `has_beef` /
-  `has_shellfish` / `has_dairy` в recipes.json — считаются по ключам
-  ингредиентов скриптом scripts/enrich_recipe_diet_flags.py; инвариант
-  «ключ ингредиента обязан давать рецепту свой флаг» закреплён
-  автотестом. Алкоголя в базе пока нет — флаг как страховка на будущее.
-- Пулы после фильтрации остаются большими: халяль 521, кошер 452,
-  индуизм 494 рецепта — неделя на 21 блюдо подбирается без проблем.
+- **three religious diets in onboarding and profile settings** (RU/EN):
+  - **Halal (Muslim)** — excludes pork (and its derivatives: bacon, lard,
+    ham, salami, gelatin) and alcohol; all seafood is allowed. 20 of 541
+    recipes excluded.
+  - **Kosher (Jewish)** — excludes pork, alcohol, seafood without fins and
+    scales (shrimp, squid, crabs…) and mixing meat with dairy in one dish
+    (40 recipes, including beef stroganoff with sour cream and a pot roast
+    in butter); fish is "pareve", fish dishes with dairy stay (26 recipes).
+    89 of 541 excluded.
+  - **No beef (Hinduism)** — excludes beef and veal, including ground beef;
+    pork and poultry are untouched. 47 of 541 excluded.
+- the religious-diet filter is hard, like the allergies: a recipe with a
+  forbidden product is never picked, not merely downscored.
+- the new recipe flags `has_pork` / `has_alcohol` / `has_beef` /
+  `has_shellfish` / `has_dairy` in recipes.json — computed from the
+  ingredient keys by the scripts/enrich_recipe_diet_flags.py script; the
+  "an ingredient key must give the recipe its flag" invariant is pinned by
+  an automated test. There is no alcohol in the database yet — the flag is
+  a safety net for the future.
+- the post-filter pools remain large: halal 521, kosher 452, Hinduism 494
+  recipes — a 21-dish week is picked without a problem.
 
-### Изменено
+### Changed
 
-- RuleBasedPlanner.hardFiltered стал публичным — прозрачность
-  безопасных фильтров и прямые тесты религиозных диет на пуле.
-- Тесты: 243 (+7: фильтры халяль/кошер/индуизм, «рыба парве»,
-  достаточность пулов, инвариант флагов).
+- RuleBasedPlanner.hardFiltered became public — transparency for the safety
+  filters and direct religious-diet tests against the pool.
+- tests: 243 (+7: the halal/kosher/Hinduism filters, "pareve fish", pool
+  sufficiency, the flags invariant).
 
 ## [0.4.2] — 2026-10-25
 
-### Изменено (подстановка срока при сканировании)
+### Changed (expiry prefill when scanning)
 
-- **Категория угадывается по названию товара, если Open Food Facts не
-  отдал тегов**: раньше в этом случае форма ставила generic «другое»
-  (+14 дней) — выглядело как «срок не подставился». Теперь «Сосиски
-  молочные» получают категорию «мясо» (+3 дня), «Пельмени» — заморозку
-  (+180), «Сок апельсиновый» — напитки (+180), «Молоко» — молочку (+7):
-  используется тот же словарь, что и для подбора рецептов, плюс
-  отдельный список категорийных стемов (колбасные, заморозка, напитки,
-  кондитерка). Стемы матчатся как префиксы слов — «морская капуста»
-  не превратится в морс, «квашеная капуста» — в квас.
-- Угаданная категория кэшируется вместе с названием: повторный скан
-  того же штрих-кода работает офлайн и сразу с правильным сроком.
+- **the category is guessed from the product name when Open Food Facts
+  returned no tags**: previously the form put the generic "other" (+14
+  days) in that case — it looked like "the expiry was not prefilled". Now
+  "Milk sausages" get the "meat" category (+3 days), "Pelmeni dumplings" —
+  frozen (+180), "Orange juice" — drinks (+180), "Milk" — dairy (+7): the
+  same dictionary as for recipe picking is used, plus a separate list of
+  category stems (sausages, frozen, drinks, confectionery). The stems match
+  as word prefixes — "морская капуста" (seaweed) will not turn into "морс"
+  (a berry drink), nor "квашеная капуста" (sauerkraut) into "квас" (kvass).
+- the guessed category is cached together with the name: re-scanning the
+  same barcode works offline, and with the correct expiry right away.
 
 ## [0.4.1] — 2026-10-25
 
-### Исправлено (безопасность аллергиков + точность подбора)
+### Fixed (allergy safety + picking accuracy)
 
-- **Аллерген «пшеница/глютен» теперь не пропускает глютеновые крупы и
-  пасту**: генератор базы недопоставил метку `wheat` у 120 рецептов —
-  13 манных каш, 22 рецепта булгура, 13 кускуса, 59 из 71 рецепта пасты,
-  перловка и ячка, 8 рецептов с классическим соевым соусом. Пользователь
-  с аллергией на пшеницу мог получить манную кашу или макароны. Метки
-  дописаны в recipes.json, инвариант «ингредиент-аллерген обязан давать
-  рецепту свою метку» закреплён автотестом (карта ключ → аллерген,
-  идентична scripts/fix_recipe_allergens.py).
-- **Матчинг названий продуктов переписан на токен-уровень**: раньше
-  совпадение искалось подстрокой, поэтому «Масло сливочное» распознавалось
-  как слива (стем «слив»), «Печенье овсяное» — как куриная печень
-  («печень»), «Морская капуста» — как белокочанная капуста, «Томатный
-  соус» — как помидор. Теперь каждый токен алиаса должен быть префиксом
-  отдельного слова названия: порядок слов не важен («Сливочное масло» =
-  «масло сливочное»), падежные окончания допустимы, а чужие слова больше
-  не ловятся.
-- **Стоп-фразы для ложных друзей стемов**: морская капуста, печень
-  трески/минтая, кетчуп/томатный соус/сок, «молочные» сосиски, рахат-лукум,
-  печенье — такие названия уходят в нераспознанные, что безопаснее
-  ложного «закрытия» ингредиента рецепта.
+- **the "wheat/gluten" allergen no longer lets gluten groats and pasta
+  through**: the database generator under-supplied the `wheat` mark for 120
+  recipes — 13 semolina porridges, 22 bulgur recipes, 13 couscous, 59 of
+  the 71 pasta recipes, pearl barley and barley groats, 8 recipes with
+  classic soy sauce. A user allergic to wheat could get semolina porridge
+  or macaroni. The marks are written into recipes.json; the "an allergen
+  ingredient must give the recipe its mark" invariant is pinned by an
+  automated test (a key → allergen map identical to
+  scripts/fix_recipe_allergens.py).
+- **product-name matching rewritten at the token level**: previously a
+  match was searched by substring, so "Масло сливочное" (butter) was
+  recognized as a plum (the "слив" stem), "Печенье овсяное" (oat cookies)
+  as chicken liver ("печень"), "Морская капуста" (seaweed) as white
+  cabbage, "Томатный соус" (tomato sauce) as a tomato. Now every token of
+  an alias must be a prefix of a separate word of the name: the word order
+  does not matter ("Сливочное масло" = "масло сливочное"), case endings
+  are allowed, and foreign words are no longer caught.
+- **stop phrases for stem false friends**: seaweed, cod/pollock liver,
+  ketchup/tomato sauce/juice, "milk" sausages, rahat lokum, cookies — such
+  names go to unrecognized, which is safer than a false "covering" of a
+  recipe ingredient.
 
-### Изменено
+### Changed
 
-- Убран голый стем «печень» из словаря (ловил «печенье»); куриная печень
-  распознаётся через «печень кур» в обоих порядках слов. Тестов теперь
-  214 (+24): порядок слов, стоп-фразы, инвариант аллергенов.
+- the bare "печень" (liver) stem is removed from the dictionary (it caught
+  "печенье", cookies); chicken liver is recognized via "печень кур" in both
+  word orders. Tests now 214 (+24): the word order, the stop phrases, the
+  allergen invariant.
 
 ## [0.4.0] — 2026-10-24
 
-### Добавлено (Шаг 3.1: автопоиск по штрих-коду)
+### Added (Step 3.1: barcode auto-lookup)
 
-- **Автопоиск товара по штрих-коду**: незнакомый код сначала проверяется
-  в локальном кэше, затем в открытой базе Open Food Facts (без ключей,
-  аккаунтов и отправки данных с устройства — только GET самого кода).
-  Нашлось — название (с брендом, если он «потребительский») и категория
-  подставляются в форму сами, а категория задаёт типовой срок хранения;
-  не нашлось или сети нет — прежний ручной ввод с пояснением.
-- **Локальный кэш штрих-кодов (схема БД v3)**: новая таблица
-  `barcode_cache` — найденный однажды товар распознаётся офлайн
-  навсегда; отрицательные результаты не кэшируются (открытая база
-  постоянно пополняется).
-- Маппинг ~60 тегов категорий OFF на категории приложения (молочное,
-  мясо, рыба, овощи, фрукты, хлеб, крупы, заморозка, напитки, сладкое,
-  соусы); корпоративные названия брендов («COCA-COLA SERVICES SA/NV»,
-  «ООО …») в карточку не попадают.
+- **automatic product lookup by barcode**: an unknown code is first checked
+  in the local cache, then in the open Open Food Facts database (no keys,
+  no accounts, no data sent from the device — only a GET of the code
+  itself). If found, the name (with the brand, if it is a "consumer" one)
+  and the category are prefilled into the form by themselves, and the
+  category sets the typical shelf life; if not found, or there is no
+  network — the previous manual entry with an explanation.
+- **a local barcode cache (DB schema v3)**: a new `barcode_cache` table —
+  a product found once is recognized offline forever; negative results are
+  not cached (the open database keeps growing).
+- a mapping of ~60 OFF category tags onto the app's categories (dairy,
+  meat, fish, vegetables, fruits, bread, groats, frozen, drinks, sweets,
+  sauces); corporate brand names ("COCA-COLA SERVICES SA/NV", "ООО …") do
+  not reach the card.
 
-### Изменено
+### Changed
 
-- Разрешение `INTERNET` добавлено в манифест — единственный сетевой
-  запрос приложения; формулировки README (офлайн-first, приватность)
-  уточнены соответственно. Схема БД v2 → v3, миграция только добавляет
-  таблицу; тестов теперь 190 (+21).
+- the `INTERNET` permission is added to the manifest — the app's only
+  network request; the README wording (offline-first, privacy) is adjusted
+  accordingly. DB schema v2 → v3, the migration only adds the table; tests
+  now 190 (+21).
 
 ## [0.3.1] — 2026-10-24
 
-### Изменено
+### Changed
 
-- **Имя приложения локализовано**: «Умный Холодильник» при русском языке
-  системы, Smart Fridge в остальных (Android: `@string/app_name` с
+- **the app name is localized**: "Умный Холодильник" under a Russian system
+  locale, Smart Fridge otherwise (Android: `@string/app_name` with
   `values` / `values-ru`; iOS: `CFBundleDisplayName` + `InfoPlist.strings`
   en/ru).
-- **APK в релизах** теперь называется `SmartFridge-<версия>.apk`
-  (было `app-release.apk`).
-- **Строка «Регион» удалена из профиля**: она не влияла на поведение
-  приложения (сезонность не реализована); поле `region_name` в БД
-  сохранено как резерв. Заодно удалены устаревшие строки-заглушки
-  планера («Шаги 2–3») из локализаций.
-- **Лицензия заменена**: Apache-2.0 убран (файл `LICENSE` удалён), код —
-  только для просмотра (раздел «Права» в README, NOTICE); приложение
-  предоставляется без гарантий, автор не несёт ответственности за
-  проблемы при использовании.
-- **Все релизы публикуются как пре-релизы** (флаг `--prerelease` в
-  workflow; действующий релиз v0.3.0 помечен задним числом).
+- **the APK in the releases** is now named `SmartFridge-<version>.apk`
+  (was `app-release.apk`).
+- **the "Region" row is removed from the profile**: it did not affect the
+  app's behavior (seasonality not implemented); the `region_name` DB column
+  is kept as a reserve. The obsolete planner placeholder strings ("Steps
+  2–3") are removed from the localizations along the way.
+- **the license is replaced**: Apache-2.0 removed (the `LICENSE` file
+  deleted), the code is view-only (the "Rights" section in README, NOTICE);
+  the app is provided without warranty, and the author bears no liability
+  for problems arising from use.
+- **all releases are published as pre-releases** (the `--prerelease` flag
+  in the workflow; the live v0.3.0 release marked retroactively).
 
 ## [0.3.0] — 2026-10-24
 
-### Добавлено (Шаг 3: экраны, сканер + OCR, локальные пуши)
+### Added (Step 3: screens, scanner + OCR, local pushes)
 
-- **Экран «Мой холодильник»** (по ТЗ): карточки продуктов с цветной полосой
-  свежести (зелёный / жёлтый ≤ 2 дней / красный) и легендой; поиск по
-  названию; сортировка по сроку / имени / категории; свайп вправо «съел»,
-  влево — выбор «выбросить / удалить»; тап — редактирование; pull-to-refresh.
-- **Быстрый ввод тремя путями**: скан штрих-кода, фото чека (OCR), ручной
-  ввод. Форма продукта: категория подставляет типовой срок хранения,
-  чипы «+2 дня / +7 дней», количество с единицами, штрих-код, заметка.
-- **Сканер штрих-кодов** (`mobile_scanner` 7 / ML Kit, on-device):
-  EAN-13, EAN-8, UPC-A/E, Code 128; фонарик, прицел; повторная покупка
-  распознаётся по частично-уникальному индексу Шага 1 — «+1 шт» к
-  количеству или правка карточки; ручной ввод кода как фолбэк при
-  недоступной камере.
-- **OCR чеков** (`image_picker` + `google_mlkit_text_recognition`,
-  распознавание на устройстве): фото чека или кадр из галереи → парсер
-  строк (цена на отдельной строке прикрепляется к позиции; количества
-  «2 х» / «х2»; служебные строки магазинов/итогов/оплат отфильтрованы;
-  дубликаты схлопываются с суммированием) → подтверждение с правкой
-  названий и снятием лишних → массовое добавление; категория угадывается
-  по ключевым словам RU.
-- **Локальные пуш-напоминания о просрочке** (по ТЗ «за 1–2 дня»):
-  `flutter_local_notifications` + `timezone`; за 2 и/или 1 день
-  (настраивается) в выбранный час суток; детерминированные идентификаторы
-  `(productId*10 + daysBefore)`, поэтому правка/удаление продукта и смена
-  настроек мгновенно отменяют лишние пуши (сверка desired ↔ pending);
-  канал `expiry_warnings`; восстановление расписания после перезагрузки
-  (boot-приёмники); фолбэк exact→inexact будильники и UTC при
-  недоступной таймзоне; синхронизация — при старте, после каждой мутации
-  холодильника и при смене настроек.
-- **Онбординг профиля** (по ТЗ «настраивает один раз»): 4 шага —
-  приветствие → суточный калораж и приёмы пищи → диета и аллергены →
-  напоминания (с запросом прав Android 13+/iOS). «Пропустить» сохраняет
-  дефолтный профиль.
-- **Экран настроек**: профиль питания (слайдер калоража, БЖУ с
-  авторасчётом 30/30/40, 6 диет, 9 аллергенов, 2–6 приёмов пищи, регион
-  для сезонности) + блок напоминаний (вкл/выкл, дни, время).
-- **Экран «Мое меню»**: пустое состояние с кнопкой Суперпланера;
-  недельная сетка — карточки дней с суммами БЖУ и чипами «съесть раньше»
-  (продукты с истекающим сроком); детали рецепта (КБЖУ на порцию,
-  ингредиенты с граммовками, пошаговое приготовление); сохранить /
-  «другой вариант» (новый seed) / история с открытием и удалением планов.
-- **Экран «Список покупок»**: чекбоксы недостающих ингредиентов плана,
-  прогресс «куплено N из M», кнопка «убрать купленные»
+- **the "My fridge" screen** (per the spec): product cards with a colored
+  freshness bar (green / yellow ≤ 2 days / red) and a legend; search by
+  name; sorting by expiry / name / category; swipe right — "ate", left — a
+  choice of "discard / delete"; a tap — editing; pull-to-refresh.
+- **quick input by three paths**: a barcode scan, a receipt photo (OCR),
+  manual entry. The product form: the category prefills the typical shelf
+  life, the "+2 days / +7 days" chips, a quantity with units, a barcode, a
+  note.
+- **the barcode scanner** (`mobile_scanner` 7 / ML Kit, on-device):
+  EAN-13, EAN-8, UPC-A/E, Code 128; a flashlight, a reticle; a repeated
+  purchase is recognized via the partially unique index of Step 1 — "+1 pc"
+  to the quantity, or a card edit; manual code entry as a fallback when the
+  camera is unavailable.
+- **receipt OCR** (`image_picker` + `google_mlkit_text_recognition`,
+  recognition on the device): a receipt photo or a gallery frame → line
+  parsing (a price on its own line attaches to the item; the quantities
+  "2 х" / "х2"; the store/total/payment service lines are filtered out;
+  duplicates collapse with summation) → a confirmation with name editing
+  and unneeded items unticked → a bulk add; the category is guessed by RU
+  keywords.
+- **local push reminders about expiry** (per the spec, "1–2 days ahead"):
+  `flutter_local_notifications` + `timezone`; 2 and/or 1 day ahead
+  (configurable) at a chosen hour of day; deterministic identifiers
+  `(productId*10 + daysBefore)`, so editing/deleting a product and changing
+  the settings instantly cancels the superfluous pushes (a desired ↔
+  pending reconciliation); an `expiry_warnings` channel; schedule
+  restoration after a reboot (boot receivers); an exact → inexact alarm
+  fallback and UTC when the timezone is unavailable; synchronization — at
+  startup, after every fridge mutation and on settings changes.
+- **the profile onboarding** (per the spec, "configure once"): 4 steps —
+  a welcome → the daily calories and the meals → the diet and the
+  allergens → the reminders (with the Android 13+/iOS permission
+  requests). "Skip" saves the default profile.
+- **the settings screen**: the nutrition profile (a calorie slider, macros
+  with 30/30/40 auto-calculation, 6 diets, 9 allergens, 2–6 meals, a region
+  for seasonality) + a reminders block (on/off, days, hour).
+- **the "My menu" screen**: an empty state with a Superplanner button; a
+  weekly grid — day cards with macro sums and "eat first" chips (products
+  with an expiring date); the recipe details (calories/macros per serving,
+  ingredients with gram amounts, step-by-step cooking); save / "another
+  variant" (a new seed) / a history with opening and deleting of plans.
+- **the "Shopping list" screen**: checkboxes of the plan's missing
+  ingredients, a "bought N of M" progress, a "remove bought" button
   (`PlanDao.deleteCheckedShopping`).
-- Локализация: ~120 новых строк RU/EN (экраны, сканер, чек, покупки,
-  онбординг, напоминания, категории, диеты, аллергены, слоты).
+- localization: ~120 new RU/EN strings (the screens, the scanner, the
+  receipt, shopping, the onboarding, the reminders, the categories, the
+  diets, the allergens, the slots).
 
-### Изменено
+### Changed
 
-- `UserProfile.copyWith` — добавлен параметр `createdAt` (сохранение даты
-  создания профиля при обновлениях).
-- `SettingsController` — настройки напоминаний: включённость, набор дней
-  {1, 2} (CSV), час 0–23 (дефолты: вкл, [2, 1], 9:00).
-- iOS: deployment target 15.5 (требование ML Kit), Podfile, описания
-  прав камеры/галереи в Info.plist.
-- Android: права `CAMERA`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`,
-  `SCHEDULE_EXACT_ALARM`/`USE_EXACT_ALARM`; приёмники
-  flutter_local_notifications; `uses-feature camera` необязателен.
+- `UserProfile.copyWith` — a `createdAt` parameter added (the profile
+  creation date is preserved across updates).
+- `SettingsController` — the reminder settings: enabled, the day set
+  {1, 2} (CSV), the hour 0–23 (defaults: on, [2, 1], 9:00).
+- iOS: deployment target 15.5 (an ML Kit requirement), Podfile, the
+  camera/gallery permission descriptions in Info.plist.
+- Android: the `CAMERA`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`,
+  `SCHEDULE_EXACT_ALARM`/`USE_EXACT_ALARM` permissions; the receivers of
+  flutter_local_notifications; `uses-feature camera` is optional.
 
-### Приватность
+### Privacy
 
-- Сеть по-прежнему не используется вовсе: штрих-коды и чеки
-  распознаются локально (ML Kit), база продуктов наполняется из
-  истории пользователя и ручного ввода; изображение чека никуда не
-  отправляется.
-- 169 тестов (было 129): план напоминаний (границы «час будильника
-  прошёл», кап 100, статусы), стабильность и int32 id, парсер чеков
-  (RU/EN, цены отдельной строкой, количества, дубликаты),
-  ProductController (CRUD, дубликаты штрих-кодов, поиск, сортировка,
-  синхронизация пушей с фейковым планировщиком), настройки напоминаний,
-  список покупок.
+- the network is still not used at all: barcodes and receipts are
+  recognized locally (ML Kit), the product database is filled from the
+  user's history and manual entry; the receipt image is not sent anywhere.
+- 169 tests (was 129): the reminder plan (the "alarm hour has passed"
+  boundary, the cap of 100, the statuses), stability and int32 ids, the
+  receipt parser (RU/EN, prices on a separate line, quantities,
+  duplicates), ProductController (CRUD, duplicate barcodes, search,
+  sorting, push sync with a fake scheduler), the reminder settings, the
+  shopping list.
 
-### Инфраструктура релизов
+### Release infrastructure
 
-- `.gitignore` усилен: ключи подписи Android (`*.jks`, `*.keystore`,
-  `.p12`, `key.properties`, `.gradle/`, `local.properties`) и служебные
-  файлы Flutter/iOS гарантированно не попадают в репозиторий.
-- Release-подпись в `android/app/build.gradle.kts`: приоритет —
-  переменные окружения (GitHub Secrets), затем локальный
-  `android/key.properties`; без ключа — откат на debug-подпись, чтобы
-  `flutter run --release` работал у всех.
-- Новый workflow `release.yml`: пуш тега `v*` → gen-l10n + analyze +
-  тесты → восстановление ключа из секретов → подписанный APK →
-  автоматический GitHub Release. Секреты: `KEYSTORE_BASE64`,
-  `KEYSTORE_PASSWORD`, `KEYSTORE_KEY_ALIAS`, `KEYSTORE_KEY_PASSWORD`.
-- Android-сборка: включён core library desugaring (требование
-  `flutter_local_notifications`) — `coreLibraryDesugaringEnabled`,
-  `multiDexEnabled` и зависимость `desugar_jdk_libs:2.1.4`; поймано
-  первой CI-сборкой релиза.
+- `.gitignore` hardened: the Android signing keys (`*.jks`, `*.keystore`,
+  `.p12`, `key.properties`, `.gradle/`, `local.properties`) and the
+  Flutter/iOS service files are guaranteed never to reach the repository.
+- release signing in `android/app/build.gradle.kts`: the priority — the
+  environment variables (GitHub Secrets), then a local
+  `android/key.properties`; without a key — a fallback to debug signing,
+  so that `flutter run --release` works for everyone.
+- a new `release.yml` workflow: a push of a `v*` tag → gen-l10n + analyze +
+  tests → restoring the key from the secrets → a signed APK → an automatic
+  GitHub Release. Secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`,
+  `KEYSTORE_KEY_ALIAS`, `KEYSTORE_KEY_PASSWORD`.
+- the Android build: core library desugaring enabled (a
+  `flutter_local_notifications` requirement) —
+  `coreLibraryDesugaringEnabled`, `multiDexEnabled` and the
+  `desugar_jdk_libs:2.1.4` dependency; caught by the first CI release
+  build.
 
 ## [0.2.0] — 2026-10-24
 
-### Добавлено (Шаг 2: AI-слой — «Суперпланер»)
+### Added (Step 2: the AI layer — the "Superplanner")
 
-- **Встроенная база рецептов** `assets/data/recipes.json`: 541 блюдо
-  (RU + EN), 108 завтраков, 34 супа, 331 основное блюдо, 34 салата,
-  гарниры, перекусы, десерты. КБЖУ на порцию, аллергены, флаги диет
-  (vegetarian/vegan/gluten_free/low_carb), время готовки, шаги
-  приготовления. База собирается скриптом `scripts/gen_recipes.py`
-  (комбинаторика проверенных шаблонов + таблица пищевой ценности),
-  валидируется тестами.
-- **RuleBasedPlanner** — детерминированный движок генерации меню,
-  работает офлайн «из коробки», без сети и без модели:
-  - жёсткие фильтры безопасности: аллергии и диета исключают рецепты
-    целиком, независимо от любого скоринга;
-  - приоритет сроков: продукты с истекающим сроком (≤ 2 дней) получают
-    наибольший бонус и попадают в первые дни плана, приём помечается
-    «срочно: …»;
-  - попадание в целевую калорийность слота (распределение по
-    mealsPerDay: 2–6 приёмов, доли завтрак/обед/ужин/перекусы);
-  - разнообразие: анти-повторы того же рецепта, «семьи» блюда
-    (главный ингредиент) и гарнира;
-  - список покупок (недостающие ингредиенты, без кладовых) и
-    предупреждения (срочные продукты вне плана, отклонения калоража);
-  - детерминизм: seed → воспроизводимый план, новый seed → новая неделя.
-- **IngredientMatcher** — сопоставление продуктов холодильника с
-  ингредиентами рецептов: нормализация (регистр/ё/пунктуация) +
-  словарь из ~140 синонимов RU и EN («куриное филе» → chicken_breast);
-  непознанные продукты не роняют генерацию, а попадают в предупреждения.
-- **Архитектура провайдеров AI** (интерфейс `MealPlanner`):
-  RuleBasedPlanner — по умолчанию и фолбэк; `LocalLlmPlanner` — каркас
-  локальной LLM (Gemma/MediaPipe, подключение на Шаге 3) с прозрачным
-  фолбэком на движок рецептов; интерфейс-заготовка `PlatformAiPlanner`
-  под Android AICore / Apple Foundation Models. Качество и безопасность
-  гарантированы слоем фильтров, а не моделью.
-- **Схема БД v2 + миграция 1→2**: таблицы `meal_plans`, `planned_meals`
-  (рецепты хранятся полными JSON-снимками — планы самодостаточны),
-  `shopping_items` (чекбоксы покупок). Данные Шага 1 при миграции
-  сохраняются — закреплено тестом.
-- **PlanDao** и **PlanController**: генерация → сохранение → история →
-  открытие → удаление, отметки «куплено»; контроллер уже подключён
-  в `main.dart` (экран планера — Шаг 3).
-- 129 тестов (было 24): матчер, калораж, целостность всей базы рецептов,
-  интеграционные сценарии планера (аллергии/диеты/сроки/детерминизм),
-  DAO планов, миграция схемы, PlanController.
+- **the built-in recipe database** `assets/data/recipes.json`: 541 dishes
+  (RU + EN), 108 breakfasts, 34 soups, 331 main dishes, 34 salads, sides,
+  snacks, desserts. Calories/macros per serving, allergens, diet flags
+  (vegetarian/vegan/gluten_free/low_carb), cooking time, cooking steps. The
+  database is assembled by the `scripts/gen_recipes.py` script (a
+  combinatorics of vetted templates + a nutrition-value table) and is
+  validated by tests.
+- **RuleBasedPlanner** — a deterministic menu-generation engine; it works
+  offline "out of the box", no network and no model:
+  - hard safety filters: the allergies and the diet exclude recipes
+    entirely, regardless of any scoring;
+  - expiry priority: products with an expiring date (≤ 2 days) get the
+    largest bonus and land in the plan's first days, the meal is marked
+    "urgent: …";
+  - hitting the slot's calorie target (a distribution by mealsPerDay:
+    2–6 meals, the breakfast/lunch/dinner/snack shares);
+  - variety: anti-repetition of the same recipe, of the dish's "families"
+    (the main ingredient) and of the side;
+  - a shopping list (the missing ingredients, pantry exempt) and warnings
+    (urgent products outside the plan, calorie deviations);
+  - determinism: a seed → a reproducible plan, a new seed → a new week.
+- **IngredientMatcher** — matching the fridge products against the recipe
+  ingredients: normalization (case/ё/punctuation) + a dictionary of ~140
+  RU and EN synonyms ("куриное филе" → chicken_breast); unknown products
+  do not crash the generation — they land in the warnings.
+- **the AI provider architecture** (the `MealPlanner` interface):
+  RuleBasedPlanner — the default and the fallback; `LocalLlmPlanner` — a
+  local LLM skeleton (Gemma/MediaPipe, wiring at Step 3) with a transparent
+  fallback to the recipe engine; a stub `PlatformAiPlanner` interface for
+  Android AICore / Apple Foundation Models. Quality and safety are
+  guaranteed by the filter layer, not by the model.
+- **DB schema v2 + the 1→2 migration**: the `meal_plans`, `planned_meals`
+  tables (recipes are stored as full JSON snapshots — the plans are
+  self-sufficient), `shopping_items` (the shopping checkboxes). The Step 1
+  data survives the migration — pinned by a test.
+- **PlanDao** and **PlanController**: generation → saving → history →
+  opening → deletion, "bought" ticks; the controller is already wired in
+  `main.dart` (the planner screen — Step 3).
+- 129 tests (was 24): the matcher, the calories, the integrity of the whole
+  recipe database, the planner integration scenarios (allergies/diets/
+  expiries/determinism), the plan DAOs, the schema migration,
+  PlanController.
 
-### Приватность
+### Privacy
 
-- Вся генерация меню — локально; сеть по-прежнему не используется.
+- all menu generation is local; the network is still not used.
 
 ## [0.1.0] — 2026-10-24
 
-### Добавлено (Шаг 1: архитектура + слой данных)
+### Added (Step 1: architecture + the data layer)
 
-- Каркас Flutter-приложения (Material 3, нижняя навигация
-  «Холодильник / Меню / Настройки»), светлая и тёмная темы
-  с переключателем «системная/светлая/тёмная».
-- Локализация RU + EN через `flutter gen-l10n`, переключение языка
-  «системный / русский / english» в настройках.
-- Локальная база SQLite (v1): таблицы `products` и `user_profile`,
-  частично-уникальный индекс штрих-кодов, индексы под главный запрос
-  холодильника; политика миграций на последующие шаги (docs/DATABASE.md).
-- Модели `Product` (категории с типовыми сроками хранения, БЖУ на 100 г,
-  статусы «активен/съеден/выброшен») и `UserProfile` (калораж, БЖУ, диеты,
-  аллергии, приёмы пищи, регион для сезонности).
-- DAO-слой: выборки «активные по возрастанию срока», «истекает ≤ N дней»,
-  «просрочено», сводка-статистика; upsert-профиля с меткой онбординга.
-- Логика свежести: зелёный / жёлтый (≤ 2 дней — под пуши ТЗ «за 1–2 дня»)
-  / красный, даты сравниваются по календарному дню.
-- Общая архитектура системы и контракт AI-планера (docs/ARCHITECTURE.md).
-- 24 юнит-теста слоя данных и логики свежести (sqflite_common_ffi, хост).
+- the Flutter app skeleton (Material 3, the bottom navigation
+  "Fridge / Menu / Settings"), light and dark themes with a
+  "system/light/dark" switch.
+- RU + EN localization via `flutter gen-l10n`, language switching
+  "system / Russian / English" in the settings.
+- a local SQLite database (v1): the `products` and `user_profile` tables,
+  a partially unique barcode index, indexes for the fridge's main query;
+  the migration policy for the subsequent steps (docs/DATABASE.md).
+- the `Product` model (categories with typical shelf lives, macros per
+  100 g, the "active/eaten/discarded" statuses) and `UserProfile` (the
+  calories, the macros, the diets, the allergies, the meals, a region for
+  seasonality).
+- the DAO layer: the queries "active ordered by expiry ascending",
+  "expires within ≤ N days", "expired", a summary statistic; a profile
+  upsert with the onboarding mark.
+- the freshness logic: green / yellow (≤ 2 days — eligible for the spec's
+  "1–2 days ahead" pushes) / red; the dates are compared by calendar day.
+- the system's overall architecture and the AI planner contract
+  (docs/ARCHITECTURE.md).
+- 24 unit tests of the data layer and the freshness logic
+  (sqflite_common_ffi, host).
 - CI: `flutter analyze --fatal-infos` + `flutter test --coverage`.
 
-### Решения по приватности
+### Privacy decisions
 
-- `android:allowBackup="false"` — данные не уходят в облачные резервные
-  копии Google; всё хранится только в приватной папке приложения.
-- Сеть не используется на этом этапе; будущие обращения — только
-  к открытому API Open Food Facts по действию пользователя.
+- `android:allowBackup="false"` — the data does not go into Google's cloud
+  backups; everything is stored only in the app's private folder.
+- the network is not used at this stage; future requests — only to the
+  open Open Food Facts API, on user action.
 
 [0.1.0]: https://github.com/rvmxl/smart-fridge-chef/releases/tag/v0.1.0
